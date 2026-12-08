@@ -93,6 +93,11 @@ export default function Nav() {
           }}
           className="flex items-center gap-3 text-slate-50 hover:text-white transition-colors rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-fire-400 shrink-0"
         >
+          <img
+            src="/Profile_Picture.jpg"
+            alt="Ashirvad Singh portrait"
+            className="hidden lg:block w-10 h-10 rounded-full object-cover object-[50%_22%] border border-white/25 ring-1 ring-black/25 shadow-sm shrink-0"
+          />
           <span className="font-serif text-base sm:text-lg font-medium tracking-[0.04em] uppercase whitespace-nowrap">
             ASHIRVAD SINGH
           </span>
