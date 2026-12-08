@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+      Consolas, monospace;
+    --wind-direction: 0;
+    --wind-strength: 0;
+    --wind-speed: 1;
+    --wind-x: 0;
+    --wind-gust: 0;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#0c1927] text-slate-100 antialiased font-sans;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
+    isolation: isolate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .editorial-text-shadow {
+    text-shadow: 0 2px 12px rgba(4, 10, 20, 0.88), 0 1px 3px rgba(4, 10, 20, 0.9);
+  }
+
+  .glass-hero {
+    @apply relative bg-[rgba(8,20,35,0.10)] backdrop-blur-[5px] border border-white/15 rounded-3xl shadow-[0_20px_50px_rgba(3,9,18,0.22)];
+  }
+
+  .glass-panel {
+    @apply relative bg-[rgba(8,20,35,0.08)] backdrop-blur-[4px] border border-white/15 rounded-3xl shadow-[0_18px_44px_rgba(3,9,18,0.18)];
+  }
+
+  .editorial-card {
+    @apply relative bg-[rgba(8,20,35,0.05)] backdrop-blur-[5px] border border-white/15 rounded-2xl shadow-[0_6px_20px_rgba(3,9,18,0.14)] transition-all duration-300;
+  }
+
+  .editorial-nav {
+    @apply fixed top-0 inset-x-0 z-40 transition-colors duration-300 border-b text-slate-100;
+  }
+
+  .nav-link {
+    @apply text-[13px] font-medium text-slate-100 transition-colors py-1.5 hover:text-white;
+  }
+
+  .section {
+    @apply relative py-16 md:py-20 px-4 max-w-6xl mx-auto;
+  }
+
+  .section-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-fire-300 inline-flex items-center gap-2;
+    text-shadow: 0 1px 10px rgba(4, 10, 20, 0.9);
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-5xl font-medium text-white tracking-tight leading-[1.1];
+    text-shadow: 0 2px 16px rgba(4, 10, 20, 0.9);
+  }
+
+  .section-subtitle {
+    @apply text-slate-100 text-sm md:text-base max-w-2xl leading-relaxed;
+    text-shadow: 0 1px 12px rgba(4, 10, 20, 0.92);
+  }
+
+  .editorial-divider {
+    @apply h-px w-full bg-gradient-to-r from-white/25 via-white/15 to-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-fire-600 text-white rounded-xl text-sm font-medium
+           shadow-md shadow-fire-700/30 transition-all hover:bg-fire-500 hover:scale-[1.02]
+           focus:outline-none focus:ring-2 focus:ring-fire-400 focus:ring-offset-2 focus:ring-offset-[#0c1929] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[rgba(8,20,35,0.18)] backdrop-blur-[6px] text-white border border-white/25
+           rounded-xl text-sm font-medium transition-all hover:bg-[rgba(8,20,35,0.35)] hover:border-white/40
+           focus:outline-none focus:ring-2 focus:ring-fire-400 focus:ring-offset-2 focus:ring-offset-[#0c1929] active:scale-[0.98];
+  }
+
+  .project-card {
+    @apply relative bg-[rgba(8,20,35,0.06)] backdrop-blur-[6px] border border-white/15 rounded-2xl shadow-[0_8px_24px_rgba(3,9,18,0.16)] overflow-hidden transition-all duration-300 cursor-pointer hover:border-white/30 hover:bg-[rgba(8,20,35,0.16)];
+  }
+}
