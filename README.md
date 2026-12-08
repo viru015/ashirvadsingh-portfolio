@@ -32,10 +32,16 @@ Production build outputs static assets to `dist/` via `tsc -b && vite build`.
 
 ## Hosting & Deployment
 
-Configured for **Cloudflare Pages** (`ashirvadsingh.pages.dev`):
+Configured for **Cloudflare Pages** (`ashirvadsingh.pages.dev`) via GitHub Actions (`.github/workflows/deploy.yml`):
 
-- **Framework preset:** Vite
 - **Production branch:** `main`
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Root directory:** `/`
+- **Preview deployments:** Automatically created on pull requests targeting `main`
+
+To enable automated deployments from GitHub Actions, add these Repository Secrets (`Settings → Secrets and variables → Actions`):
+
+- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with **Account → Cloudflare Pages → Edit** permission
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID for the `ashirvadsingh` Pages project
+
