@@ -23,7 +23,7 @@ type FilterOption = "all" | MilestoneProjectId;
 const FILTER_OPTIONS: Array<{ id: FilterOption; label: string }> = [
   { id: "all", label: "All Milestones" },
   { id: "elyqor", label: "Elyqor" },
-  { id: "digkey", label: "DigKey" },
+  { id: "diskey", label: "Diskey" },
   { id: "docback", label: "DocBack" },
   { id: "civicfix", label: "CivicFix" },
 ];

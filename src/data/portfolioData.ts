@@ -18,7 +18,7 @@ export const aboutBioDetails = {
   points: [
     "Studying B.Tech in Computer Science & Engineering (2026–2030) at Siksha 'O' Anusandhan (ITER), Bhubaneswar, Odisha, after completing schooling at Chinmaya Vidyalaya, Bokaro Steel City.",
     "Building practical end-to-end applications across full-stack web engineering (React, TypeScript, Java, Spring Boot, PostgreSQL, Supabase), native Android development (Kotlin, Jetpack Compose), and applied AI integrations.",
-    "Learning through independent product builds—Elyqor, VIRU Agent (AgentOS), Interview Copilot, DigKey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, IDEATE SENIOR (NIRMAN 6.0), DSA WAR 2026, and IEEE Techtonic.",
+    "Learning through independent product builds—VIRU Agent (AgentOS), Interview Copilot, Elyqor, Diskey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, IDEATE SENIOR (NIRMAN 6.0), DSA WAR 2026, and IEEE Techtonic.",
   ],
 };
 
@@ -54,7 +54,7 @@ export const aboutCards: AboutCardData[] = [
     summary:
       "Shipping independent software products and iterating rapidly in hackathon environments to solve practical problems and learn backend systems.",
     highlights: [
-      "6 featured builds: Elyqor, VIRU Agent (AgentOS), Interview Copilot, DigKey, DocBack, and CivicFix",
+      "6 featured builds: VIRU Agent (AgentOS), Interview Copilot, Elyqor, Diskey, DocBack, and CivicFix",
       "Hackathons & competitions including HackOUTR, Adaptics, DSA WAR 2026 & IEEE Techtonic",
       "Exploring API security, containerized services, and cloud deployments",
     ],
@@ -86,7 +86,7 @@ export const professionalProfile: ProfileOverviewItem[] = [
   {
     id: "projects",
     label: "Selected Projects",
-    value: "Elyqor · VIRU Agent · Interview Copilot · DigKey · DocBack · CivicFix",
+    value: "VIRU Agent · Interview Copilot · Elyqor · Diskey · DocBack · CivicFix",
     detail:
       "Six independent and team builds spanning AI voice interviews, agent infrastructure, Windows desktop copilots, Android wellbeing, document vaults, and civic tech",
   },
@@ -213,7 +213,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Primary language for modern, concise, null-safe native Android application logic.",
     usage:
       "Used to implement focus sessions, application blocking logic, screen-time insights, and restart persistence.",
-    projects: ["DigKey"],
+    projects: ["Diskey"],
   },
   "Jetpack Compose": {
     name: "Jetpack Compose",
@@ -221,8 +221,8 @@ export const skillDetails: Record<string, SkillDetail> = {
     stage: "Used in Projects",
     purpose: "Declarative native Android UI toolkit for responsive screens and interactive controls.",
     usage:
-      "Used to build DigKey's dashboard highlights, scheduled focus controls, and session history views.",
-    projects: ["DigKey"],
+      "Used to build Diskey's dashboard highlights, scheduled focus controls, and session history views.",
+    projects: ["Diskey"],
   },
   "Android Development": {
     name: "Android Development",
@@ -231,7 +231,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Building reliable native mobile tools with device-level lifecycle and state persistence.",
     usage:
       "Applied to maintain active app restrictions across device restarts alongside emergency recovery flows.",
-    projects: ["DigKey"],
+    projects: ["Diskey"],
   },
   Git: {
     name: "Git",
@@ -239,7 +239,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     stage: "Used in Projects",
     purpose: "Version control, branching, and safe iteration across individual and team projects.",
     usage: "Used across all codebases for managing feature changes, history, and collaboration.",
-    projects: ["Elyqor", "DigKey", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "Diskey", "DocBack", "CivicFix"],
   },
   GitHub: {
     name: "GitHub",
@@ -248,7 +248,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Source hosting, repository documentation, showcase pages, and team collaboration.",
     usage:
       "Hosts all featured repositories (including collaborative hackathon work on CivicFix) and project documentation.",
-    projects: ["Elyqor", "DigKey", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "Diskey", "DocBack", "CivicFix"],
   },
   OpenStreetMap: {
     name: "OpenStreetMap",
@@ -308,6 +308,176 @@ export interface ProjectItem {
 }
 
 export const projectsData: ProjectItem[] = [
+  {
+    id: "viru-agent",
+    name: "VIRU Agent (AgentOS)",
+    category: "AI Agent Infrastructure",
+    subcategory: "Under Development · Control Plane Monorepo",
+    description:
+      "Production-oriented monorepo control plane for building, orchestrating, and monitoring reliable AI agents. Currently under active development — uniting a live workspace web UI (viru-agent.pages.dev), Next.js developer dashboard, NestJS REST API, BullMQ execution worker on Valkey, multi-tenant PostgreSQL/Prisma schema, and a provider-neutral AI adapter layer.",
+    problem:
+      "Shipping reliable AI agents requires more than prompt scripts — it needs structured multi-tenant data isolation, async job queues, validated provider contracts, observability, and governance primitives from day one.",
+    purpose:
+      "To establish a clean, modular, strictly typed developer infrastructure foundation for agent control planes with honest separation between implemented foundation and future roadmap.",
+    whyBuilt:
+      "Built to architect production-grade backend systems, monorepo tooling (pnpm + Turborepo), queue workers, and multi-provider AI SDK integrations.",
+    architecture: {
+      frontend:
+        "Next.js 16 (App Router), React 19, Tailwind CSS 4 dark-first developer dashboard & workspace UI (live preview on Cloudflare Pages) plus a typed public TypeScript SDK.",
+      backend:
+        "NestJS 12 REST API (`/api/v1`) with Zod validation, Swagger/OpenAPI docs, correlation IDs, redacted pino logging, and rate limiting, paired with a BullMQ 6 execution worker on Valkey 8.",
+      database:
+        "PostgreSQL 16 with Prisma 6 featuring a 14-model multi-tenant schema covering identity, sessions, workspaces, API keys, agents, versions, provider connections, and executions.",
+      ai:
+        "Provider-independent adapter contract behind the Vercel AI SDK supporting OpenAI, Anthropic, Google, OpenRouter, and OpenAI-compatible endpoints with deterministic routing.",
+    },
+    features: [
+      {
+        title: "Modular monorepo (3 apps, 10 packages)",
+        detail: "Structured with pnpm workspaces and Turborepo across API, worker, dashboard, and shared strict TypeScript packages.",
+      },
+      {
+        title: "14-model multi-tenant PostgreSQL schema",
+        detail: "Covers workspaces, memberships, API keys, agents/versions, provider connections, and execution events via Prisma 6.",
+      },
+      {
+        title: "Hardened NestJS API foundation",
+        detail: "Versioned `/api/v1` endpoints with health/readiness probes, unified error envelopes, OpenAPI docs, and redacted pino logs.",
+      },
+      {
+        title: "BullMQ + Valkey async worker foundation",
+        detail: "Schema-validated job registry, retry/backoff policy, graceful shutdown, and worker health probes.",
+      },
+      {
+        title: "Provider-neutral AI adapter & governance",
+        detail: "Unified adapter contract for OpenAI, Anthropic, Google & OpenRouter plus permission-checked tool registry schemas.",
+      },
+      {
+        title: "Docker Compose & GitHub Actions CI",
+        detail: "Containerized PostgreSQL + Valkey with health checks, multi-stage Dockerfiles, Render blueprint, and automated CI checks.",
+      },
+    ],
+    challengesAndSolutions: [
+      "Under active development — Phase 0 foundation, schema, API, worker shell, dashboard UI, SDK, and CI are verified while autonomous runtime features continue rolling out.",
+      "Enforced strict workspace scoping, credential encryption schemas, and redacted logging right in the foundation layer.",
+    ],
+    tech: [
+      "TypeScript",
+      "Next.js 16",
+      "NestJS 12",
+      "BullMQ",
+      "Valkey",
+      "PostgreSQL 16",
+      "Prisma 6",
+      "Vercel AI SDK",
+      "Cloudflare Pages",
+      "Docker",
+    ],
+    github: "",
+    liveUrl: "https://viru-agent.pages.dev/",
+    privateLabel: "Under Development · Private Repo",
+    featured: true,
+    span: "full",
+    highlight: "Under Development",
+    image: "/projects/viru-agent.png",
+    imageAlt: "VIRU Agent (AgentOS) live platform landing page",
+    screenshots: [
+      {
+        src: "/projects/viru-agent.png",
+        alt: "VIRU Agent landing page",
+        caption: "Live VIRU Agent landing page hosted on Cloudflare Pages (viru-agent.pages.dev).",
+      },
+      {
+        src: "/projects/viru-agent-workspace.png",
+        alt: "VIRU Agent workspace preview",
+        caption: "Interactive workspace preview showing pinned agent versions, memory context, and multi-provider routing.",
+      },
+      {
+        src: "/projects/viru-agent-architecture.png",
+        alt: "VIRU Agent platform capabilities",
+        caption: "Core platform pillars: Versioned Agent Definitions, Persistent Memory Engine, and Approval Gates.",
+      },
+    ],
+  },
+  {
+    id: "interview-copilot",
+    name: "Interview Copilot",
+    category: "Windows Desktop AI App",
+    subcategory: "Tauri 2 + Rust · Paired with Admin Copilot",
+    description:
+      "AI-powered interview practice, meeting copilot, and real-interview assistant for Windows desktop (v2.1.1 / v2.2.1 builds). Captures system audio and mic locally via WASAPI + whisper.cpp, streams low-latency AI answers, renders a translucent floating overlay HUD, and pairs with Cloudflare Workers + D1 and the Admin Copilot control center.",
+    problem:
+      "During fast-paced practice sessions and live technical discussions, switching tabs or waiting on slow cloud transcription breaks focus and flow.",
+    purpose:
+      "To provide local-first speech transcription, context-aware streaming AI responses, a distraction-free floating overlay, and secure cloud-backed licensing and account management.",
+    whyBuilt:
+      "Built to explore native Windows desktop engineering with Tauri 2 + Rust, low-latency audio/streaming pipelines, Windows DPAPI security, and Cloudflare edge APIs.",
+    architecture: {
+      frontend:
+        "React 19, TypeScript, and Tailwind CSS 4 unified monochrome UI (`#09090B` / `#121215`) powering the main workspace, floating overlay HUD (Compact / Expanded / Minimal), and companion Admin Copilot console.",
+      backend:
+        "Tauri 2 + Rust native core handling WASAPI system/mic capture (16 kHz mono), local `whisper.cpp` transcription, `ContextManager` brief injection, hotkeys, and Cloudflare Workers edge API (`PBKDF2-SHA256`, `HS256` JWTs).",
+      database:
+        "Cloudflare D1 SQLite edge storage for users, delegated admins, licenses, device bindings, and security logs, with Windows DPAPI encryption for local session tokens.",
+      ai:
+        "Defaults to Google Gemini (`gemini-3.5-flash-lite`) with streaming Markdown and `thinkingBudget: 0`, plus NVIDIA Nemotron, 100% local Ollama, and custom OpenAI-compatible endpoints.",
+    },
+    features: [
+      {
+        title: "Pre-meeting setup & context injection",
+        detail: "Paste job descriptions, project architecture, or custom instructions (`8,000` chars) to guide both live speech and manual questions.",
+      },
+      {
+        title: "Local WASAPI + whisper.cpp transcription",
+        detail: "Captures system audio & microphone at 16 kHz with multi-threaded local transcription and automatic question detection.",
+      },
+      {
+        title: "Multi-provider streaming AI answers",
+        detail: "Progressive Markdown streaming via Gemini, NVIDIA Nemotron, local Ollama, or custom OpenAI-compatible APIs.",
+      },
+      {
+        title: "Floating overlay HUD & stealth controls",
+        detail: "Compact/Expanded/Minimal overlay, auto-scroll, quick refine chips, `WDA_EXCLUDEFROMCAPTURE` exclusion, panic hide, and system tray controls.",
+      },
+      {
+        title: "Resume import & personalization",
+        detail: "Native Windows picker for PDF, DOCX, TXT, and Markdown resumes with user-reviewed extraction and question-driven context selection.",
+      },
+      {
+        title: "Cloudflare Workers + Admin Copilot",
+        detail: "Edge auth with rotating refresh tokens, single-device binding, lockout rules, DPAPI token storage, and delegated Admin Copilot management.",
+      },
+    ],
+    challengesAndSolutions: [
+      "Tuned low-latency streaming with `0.45s` speech silence finalization, `0.25s` dispatch spacing, HTTP keep-alive pooling, and confirmed in-flight request cancellation.",
+      "Protected both desktop apps with direct Cloudflare Workers + D1 authentication, Windows DPAPI encrypted tokens, and separate Owner/Admin lifecycle controls.",
+    ],
+    tech: [
+      "Tauri 2",
+      "Rust",
+      "React 19",
+      "TypeScript",
+      "whisper.cpp",
+      "Google Gemini",
+      "Ollama",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Windows DPAPI",
+    ],
+    github: "",
+    privateLabel: "Private Repo · Windows x64",
+    span: "half",
+    highlight: "Desktop · Tauri 2",
+    image: "/projects/interview-copilot.png",
+    imageAlt: "Interview Copilot desktop app monochrome sign-in screen",
+    screenshots: [
+      {
+        src: "/projects/interview-copilot.png",
+        alt: "Interview Copilot desktop sign-in screen",
+        caption: "Interview Copilot desktop authentication screen backed by Cloudflare Workers + D1 and Windows DPAPI.",
+      },
+    ],
+  },
   {
     id: "elyqor",
     name: "Elyqor",
@@ -375,8 +545,7 @@ export const projectsData: ProjectItem[] = [
     ],
     github: "https://github.com/viru015/ELYQOR",
     liveUrl: "https://elyqor.pages.dev/",
-    featured: true,
-    span: "full",
+    span: "half",
     highlight: "Updated UI · Cloudflare Pages",
     image: "/projects/elyqor.png",
     imageAlt: "Updated Elyqor dark studio landing page and interactive preview",
@@ -409,162 +578,8 @@ export const projectsData: ProjectItem[] = [
     ],
   },
   {
-    id: "viru-agent",
-    name: "VIRU Agent (AgentOS)",
-    category: "AI Agent Infrastructure",
-    subcategory: "Control Plane Monorepo · Phase 0 Foundation",
-    description:
-      "Production-oriented monorepo control plane for building, orchestrating, and monitoring reliable AI agents. Unites a Next.js developer dashboard, NestJS REST API, BullMQ execution worker on Valkey, multi-tenant PostgreSQL/Prisma schema, and a provider-neutral AI adapter layer.",
-    problem:
-      "Shipping reliable AI agents requires more than prompt scripts — it needs structured multi-tenant data isolation, async job queues, validated provider contracts, observability, and governance primitives from day one.",
-    purpose:
-      "To establish a clean, modular, strictly typed developer infrastructure foundation for agent control planes with honest separation between implemented foundation and future roadmap.",
-    whyBuilt:
-      "Built to architect production-grade backend systems, monorepo tooling (pnpm + Turborepo), queue workers, and multi-provider AI SDK integrations.",
-    architecture: {
-      frontend:
-        "Next.js 16 (App Router), React 19, Tailwind CSS 4 dark-first developer dashboard shell with workspace selector and eight module views, plus a typed public TypeScript SDK.",
-      backend:
-        "NestJS 12 REST API (`/api/v1`) with Zod validation, Swagger/OpenAPI docs, correlation IDs, redacted pino logging, and rate limiting, paired with a BullMQ 6 execution worker on Valkey 8.",
-      database:
-        "PostgreSQL 16 with Prisma 6 featuring a 14-model multi-tenant schema covering identity, sessions, workspaces, API keys, agents, versions, provider connections, and executions.",
-      ai:
-        "Provider-independent adapter contract behind the Vercel AI SDK supporting OpenAI, Anthropic, Google, OpenRouter, and OpenAI-compatible endpoints with deterministic routing.",
-    },
-    features: [
-      {
-        title: "Modular monorepo (3 apps, 10 packages)",
-        detail: "Structured with pnpm workspaces and Turborepo across API, worker, dashboard, and shared strict TypeScript packages.",
-      },
-      {
-        title: "14-model multi-tenant PostgreSQL schema",
-        detail: "Covers workspaces, memberships, API keys, agents/versions, provider connections, and execution events via Prisma 6.",
-      },
-      {
-        title: "Hardened NestJS API foundation",
-        detail: "Versioned `/api/v1` endpoints with health/readiness probes, unified error envelopes, OpenAPI docs, and redacted pino logs.",
-      },
-      {
-        title: "BullMQ + Valkey async worker foundation",
-        detail: "Schema-validated job registry, retry/backoff policy, graceful shutdown, and worker health probes.",
-      },
-      {
-        title: "Provider-neutral AI adapter & governance",
-        detail: "Unified adapter contract for OpenAI, Anthropic, Google & OpenRouter plus permission-checked tool registry schemas.",
-      },
-      {
-        title: "Docker Compose & GitHub Actions CI",
-        detail: "Containerized PostgreSQL + Valkey with health checks, multi-stage Dockerfiles, Render blueprint, and automated CI checks.",
-      },
-    ],
-    challengesAndSolutions: [
-      "Enforced strict workspace scoping, credential encryption schemas, and redacted logging right in the foundation layer before implementing runtime execution.",
-      "Phase 0 status is explicitly documented — foundation, schema, API, worker shell, dashboard shell, SDK, and CI are verified while live agent execution remains on the roadmap.",
-    ],
-    tech: [
-      "TypeScript",
-      "Next.js 16",
-      "NestJS 12",
-      "BullMQ",
-      "Valkey",
-      "PostgreSQL 16",
-      "Prisma 6",
-      "Vercel AI SDK",
-      "Docker",
-      "Turborepo",
-    ],
-    github: "",
-    privateLabel: "Private Repository",
-    span: "half",
-    highlight: "Monorepo · Phase 0",
-    architectureNodes: [
-      { label: "Dashboard & SDK", sub: "Next.js 16 · TS" },
-      { label: "API Service", sub: "NestJS 12 · OpenAPI" },
-      { label: "Queue & Worker", sub: "BullMQ 6 · Valkey 8" },
-      { label: "Data & AI", sub: "Postgres 16 · Vercel AI" },
-    ],
-    screenshots: [],
-  },
-  {
-    id: "interview-copilot",
-    name: "Interview Copilot",
-    category: "Windows Desktop AI App",
-    subcategory: "Tauri 2 + Rust · Paired with Admin Copilot",
-    description:
-      "AI-powered interview practice, meeting copilot, and real-interview assistant for Windows desktop (v2.1.1). Captures system audio and mic locally via WASAPI + whisper.cpp, streams low-latency AI answers, renders a translucent floating overlay HUD, and pairs with Cloudflare Workers + D1 and the Admin Copilot control center.",
-    problem:
-      "During fast-paced practice sessions and live technical discussions, switching tabs or waiting on slow cloud transcription breaks focus and flow.",
-    purpose:
-      "To provide local-first speech transcription, context-aware streaming AI responses, a distraction-free floating overlay, and secure cloud-backed licensing and account management.",
-    whyBuilt:
-      "Built to explore native Windows desktop engineering with Tauri 2 + Rust, low-latency audio/streaming pipelines, Windows DPAPI security, and Cloudflare edge APIs.",
-    architecture: {
-      frontend:
-        "React 19, TypeScript, and Tailwind CSS 4 unified monochrome UI (`#09090B` / `#121215`) powering the main workspace, floating overlay HUD (Compact / Expanded / Minimal), and companion Admin Copilot console.",
-      backend:
-        "Tauri 2 + Rust native core handling WASAPI system/mic capture (16 kHz mono), local `whisper.cpp` transcription, `ContextManager` brief injection, hotkeys, and Cloudflare Workers edge API (`PBKDF2-SHA256`, `HS256` JWTs).",
-      database:
-        "Cloudflare D1 SQLite edge storage for users, delegated admins, licenses, device bindings, and security logs, with Windows DPAPI encryption for local session tokens.",
-      ai:
-        "Defaults to Google Gemini (`gemini-3.5-flash-lite`) with streaming Markdown and `thinkingBudget: 0`, plus NVIDIA Nemotron, 100% local Ollama, and custom OpenAI-compatible endpoints.",
-    },
-    features: [
-      {
-        title: "Pre-meeting setup & context injection",
-        detail: "Paste job descriptions, project architecture, or custom instructions (`8,000` chars) to guide both live speech and manual questions.",
-      },
-      {
-        title: "Local WASAPI + whisper.cpp transcription",
-        detail: "Captures system audio & microphone at 16 kHz with multi-threaded local transcription and automatic question detection.",
-      },
-      {
-        title: "Multi-provider streaming AI answers",
-        detail: "Progressive Markdown streaming via Gemini, NVIDIA Nemotron, local Ollama, or custom OpenAI-compatible APIs.",
-      },
-      {
-        title: "Floating overlay HUD & stealth controls",
-        detail: "Compact/Expanded/Minimal overlay, auto-scroll, quick refine chips, `WDA_EXCLUDEFROMCAPTURE` exclusion, panic hide, and system tray controls.",
-      },
-      {
-        title: "Resume import & personalization",
-        detail: "Native Windows picker for PDF, DOCX, TXT, and Markdown resumes with user-reviewed extraction and question-driven context selection.",
-      },
-      {
-        title: "Cloudflare Workers + Admin Copilot",
-        detail: "Edge auth with rotating refresh tokens, single-device binding, lockout rules, DPAPI token storage, and delegated Admin Copilot management.",
-      },
-    ],
-    challengesAndSolutions: [
-      "Tuned low-latency streaming with `0.45s` speech silence finalization, `0.25s` dispatch spacing, HTTP keep-alive pooling, and confirmed in-flight request cancellation.",
-      "Protected both desktop apps with direct Cloudflare Workers + D1 authentication, Windows DPAPI encrypted tokens, and separate Owner/Admin lifecycle controls.",
-    ],
-    tech: [
-      "Tauri 2",
-      "Rust",
-      "React 19",
-      "TypeScript",
-      "whisper.cpp",
-      "Google Gemini",
-      "Ollama",
-      "Cloudflare Workers",
-      "Cloudflare D1",
-      "Windows DPAPI",
-    ],
-    github: "",
-    privateLabel: "Private Repo · v2.1.1",
-    span: "half",
-    highlight: "Windows x64 · Tauri 2",
-    architectureNodes: [
-      { label: "Audio & ASR", sub: "WASAPI · whisper.cpp" },
-      { label: "Desktop Core", sub: "Tauri 2 · Rust · React 19" },
-      { label: "Streaming AI", sub: "Gemini · Nemotron · Ollama" },
-      { label: "Cloud & Admin", sub: "CF Workers · D1 · DPAPI" },
-    ],
-    screenshots: [],
-  },
-  {
-    id: "digkey",
-    name: "DigKey",
+    id: "diskey",
+    name: "Diskey",
     category: "Android Application",
     subcategory: "Digital Wellbeing",
     description:
@@ -606,12 +621,12 @@ export const projectsData: ProjectItem[] = [
     ],
     tech: ["Kotlin", "Jetpack Compose", "Android"],
     github: "https://github.com/viru015/Diskey-Showcase",
-    image: "/projects/digkey.png",
-    imageAlt: "DigKey Android Highlights dashboard and Focus Controls screenshots",
+    image: "/projects/diskey.png",
+    imageAlt: "Diskey Android Highlights dashboard and Focus Controls screenshots",
     screenshots: [
       {
-        src: "/projects/digkey.png",
-        alt: "DigKey Android Highlights dashboard and Focus Controls",
+        src: "/projects/diskey.png",
+        alt: "Diskey Android Highlights dashboard and Focus Controls",
         caption: "Highlights screen-time overview alongside active Focus Controls.",
       },
     ],
@@ -1122,8 +1137,8 @@ export const learningTopics: LearningTopic[] = [
     relevance:
       "Broadens my engineering beyond web browsers into native mobile utilities people interact with daily.",
     technologies: ["Kotlin", "Jetpack Compose", "Android"],
-    projects: ["DigKey"],
-    currentFocus: "Applied through building DigKey's focus controls and dashboard.",
+    projects: ["Diskey"],
+    currentFocus: "Applied through building Diskey's focus controls and dashboard.",
   },
   {
     id: "ai-apps",
@@ -1146,12 +1161,12 @@ export const learningTopics: LearningTopic[] = [
     relevance:
       "Turns prototypes into maintainable applications that stay readable and dependable as features grow.",
     technologies: ["Git", "GitHub", "TypeScript"],
-    projects: ["Elyqor", "DigKey", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "Diskey", "DocBack", "CivicFix"],
     currentFocus: "Ongoing habit across every portfolio and hackathon build.",
   },
 ];
 
-export type MilestoneProjectId = "elyqor" | "digkey" | "docback" | "civicfix";
+export type MilestoneProjectId = "elyqor" | "diskey" | "docback" | "civicfix";
 
 export interface MilestoneItem {
   id: string;
@@ -1239,9 +1254,9 @@ export const projectMilestones: MilestoneItem[] = [
     },
   },
   {
-    id: "digkey-architecture",
-    projectId: "digkey",
-    projectName: "DigKey",
+    id: "diskey-architecture",
+    projectId: "diskey",
+    projectName: "Diskey",
     stage: "Problem Discovery & Implementation",
     title: "Self-Control Android Dashboard in Kotlin & Jetpack Compose",
     summary:
@@ -1260,9 +1275,9 @@ export const projectMilestones: MilestoneItem[] = [
     },
   },
   {
-    id: "digkey-persistence",
-    projectId: "digkey",
-    projectName: "DigKey",
+    id: "diskey-persistence",
+    projectId: "diskey",
+    projectName: "Diskey",
     stage: "Product Refinement",
     title: "Reboot-Persistent Focus Restrictions & Emergency Recovery",
     summary:

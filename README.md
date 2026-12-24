@@ -9,7 +9,7 @@ Built with React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, and an inter
 - **Hero & Editorial Navigation:** Full-width frosted navigation and translucent introduction cards.
 - **About & Professional Profile:** Academic background, technical focus, expandable cards, and resume download.
 - **Technical Toolkit:** Interactive skill pills linking tools to real project usage.
-- **Featured Projects:** Elyqor, DigKey, DocBack, and CivicFix with image galleries, architecture breakdowns, and live/repo links.
+- **Featured Projects:** VIRU Agent (AgentOS), Interview Copilot, Elyqor, Diskey, DocBack, and CivicFix with image galleries, architecture breakdowns, and live/repo links.
 - **Project Milestones:** Filterable engineering timeline with retrospective details.
 - **Hackathons & Learning:** Participation history and current areas of study.
 - **Contact:** GitHub, LinkedIn, Email, and resume download.
