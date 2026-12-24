@@ -81,17 +81,21 @@ export default function Projects() {
                 >
                   {project.image ? (
                     <div
-                      className={`aspect-[16/10] w-full bg-[#091423] relative overflow-hidden border-white/10 ${
+                      className={`aspect-[16/10] w-full relative overflow-hidden border-white/10 ${
                         project.featured
-                          ? "md:col-span-6 md:h-full md:aspect-auto border-b md:border-b-0 md:border-r"
-                          : "border-b"
+                          ? "bg-[#06090f] md:col-span-6 md:h-full md:aspect-auto md:flex md:items-center md:justify-center md:p-3 border-b md:border-b-0 md:border-r"
+                          : "bg-[#091423] border-b"
                       }`}
                     >
                       <img
                         src={project.image}
                         alt={project.imageAlt ?? `${project.name} preview`}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        className={`w-full transition-transform duration-300 group-hover:scale-[1.02] ${
+                          project.featured
+                            ? "h-full object-cover md:object-contain md:rounded-xl"
+                            : "h-full object-cover"
+                        }`}
                       />
                     </div>
                   ) : (
