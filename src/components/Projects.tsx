@@ -9,6 +9,7 @@ import {
   Globe,
   Layers,
   Link,
+  Lock,
   Mic,
   Server,
   X,
@@ -24,6 +25,8 @@ export default function Projects() {
     ? projectsData.find((p) => p.id === selectedId) ?? null
     : null;
 
+  const totalLabel = String(projectsData.length).padStart(2, "0");
+
   return (
     <>
       <section id="projects" className="section">
@@ -35,26 +38,34 @@ export default function Projects() {
               </div>
               <h2 className="section-title mb-3">Featured Projects</h2>
               <p className="section-subtitle">
-                Full-stack, Android, and AI-powered systems — click any card to
-                inspect architecture, screenshots, and technical details.
+                Full-stack, desktop, Android, and AI-powered systems — click any
+                card to inspect architecture, screenshots, and technical
+                details.
               </p>
             </div>
             <div className="font-mono text-xs text-slate-400 shrink-0">
-              01 — 04 // PRODUCTION &amp; BUILDS
+              01 — {totalLabel} // PRODUCTION &amp; BUILDS
             </div>
           </div>
 
           <div className="editorial-divider mb-8" />
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-6 gap-6">
             {projectsData.map((project, index) => {
               const numLabel = String(index + 1).padStart(2, "0");
+              const spanClass =
+                project.featured || project.span === "full"
+                  ? "md:col-span-6 md:grid md:grid-cols-12 border-fire-400/35 bg-[rgba(8,20,35,0.10)] hover:bg-[rgba(8,20,35,0.20)]"
+                  : project.span === "half"
+                    ? "md:col-span-3"
+                    : "md:col-span-2";
+
               return (
                 <motion.article
                   key={project.id}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.08 }}
+                  transition={{ delay: index * 0.06 }}
                   whileHover={{ y: -5 }}
                   onClick={() => setSelectedId(project.id)}
                   onKeyDown={(e) => {
@@ -66,26 +77,27 @@ export default function Projects() {
                   tabIndex={0}
                   role="button"
                   aria-label={`Open details for ${project.name}`}
-                  className={`project-card group hover:shadow-2xl flex flex-col focus:outline-none focus:ring-2 focus:ring-fire-400 ${
-                    project.featured
-                      ? "md:col-span-3 md:grid md:grid-cols-12 border-fire-400/35 bg-[rgba(8,20,35,0.10)] hover:bg-[rgba(8,20,35,0.20)]"
-                      : ""
-                  }`}
+                  className={`project-card group hover:shadow-2xl flex flex-col focus:outline-none focus:ring-2 focus:ring-fire-400 ${spanClass}`}
                 >
-                  <div
-                    className={`aspect-[16/10] w-full bg-[#091423] relative overflow-hidden border-white/10 ${
-                      project.featured
-                        ? "md:col-span-6 md:h-full md:aspect-auto border-b md:border-b-0 md:border-r"
-                        : "border-b"
-                    }`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
+                  {project.image ? (
+                    <div
+                      className={`aspect-[16/10] w-full bg-[#091423] relative overflow-hidden border-white/10 ${
+                        project.featured
+                          ? "md:col-span-6 md:h-full md:aspect-auto border-b md:border-b-0 md:border-r"
+                          : "border-b"
+                      }`}
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt ?? `${project.name} preview`}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  ) : (
+                    <ArchitectureVisual project={project} />
+                  )}
+
                   <div
                     className={`p-5 flex flex-col flex-1 ${
                       project.featured ? "md:col-span-6 md:p-7" : ""
@@ -101,7 +113,11 @@ export default function Projects() {
                       </div>
                       {project.highlight ? (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-fire-500/15 text-fire-300 text-[11px] font-mono font-medium border border-fire-400/30">
-                          <Mic className="w-3 h-3 shrink-0" />
+                          {project.featured ? (
+                            <Mic className="w-3 h-3 shrink-0" />
+                          ) : (
+                            <Layers className="w-3 h-3 shrink-0" />
+                          )}
                           {project.highlight}
                         </span>
                       ) : null}
@@ -126,7 +142,11 @@ export default function Projects() {
 
                     <p
                       className={`text-sm text-slate-300 mb-4 flex-1 ${
-                        project.featured ? "leading-relaxed" : "line-clamp-2"
+                        project.featured
+                          ? "leading-relaxed"
+                          : project.span === "half"
+                            ? "line-clamp-3 leading-relaxed"
+                            : "line-clamp-2"
                       }`}
                     >
                       {project.description}
@@ -171,6 +191,11 @@ export default function Projects() {
                           >
                             GitHub <ExternalLink className="w-3 h-3" />
                           </a>
+                        ) : project.privateLabel ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.04] text-slate-300 border border-white/10 font-mono text-[11px] shrink-0">
+                            <Lock className="w-3 h-3 text-slate-400" />
+                            {project.privateLabel}
+                          </span>
                         ) : null}
                       </div>
                       <span className="font-mono text-[11px] text-fire-300 group-hover:underline">
@@ -207,6 +232,60 @@ export default function Projects() {
   );
 }
 
+function ArchitectureVisual({
+  project,
+  compact = false,
+}: {
+  project: ProjectItem;
+  compact?: boolean;
+}) {
+  const nodes = project.architectureNodes ?? [];
+
+  return (
+    <div
+      className={`w-full bg-[#060f1c]/75 border-b border-white/10 relative overflow-hidden ${
+        compact ? "rounded-2xl border p-5 mb-5" : "p-5"
+      }`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-fire-500/10 blur-2xl"
+      />
+      <div className="relative z-10">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
+            System Architecture
+          </span>
+          {project.privateLabel && (
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-300">
+              <Lock className="w-2.5 h-2.5 text-fire-300" />
+              Private Build
+            </span>
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          {nodes.map((node, idx) => (
+            <div
+              key={node.label}
+              className="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2.5"
+            >
+              <div className="flex items-center gap-1.5 font-mono text-[10px] text-fire-300 mb-0.5">
+                <span>{String(idx + 1).padStart(2, "0")}</span>
+                <span className="text-slate-100 font-semibold truncate">
+                  {node.label}
+                </span>
+              </div>
+              <div className="font-mono text-[10px] text-slate-400 truncate">
+                {node.sub}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProjectModalContent({
   project,
   onClose,
@@ -227,67 +306,71 @@ function ProjectModalContent({
 
   return (
     <div>
-      {/* Screenshot Gallery */}
-      <div className="mb-5">
-        <div className="relative aspect-[16/10] w-full bg-[#091322] rounded-2xl overflow-hidden border border-white/15">
-          <img
-            src={activeShot.src}
-            alt={activeShot.alt}
-            className="w-full h-full object-cover"
-          />
+      {/* Screenshot Gallery or Architecture Overview Visual */}
+      {activeShot ? (
+        <div className="mb-5">
+          <div className="relative aspect-[16/10] w-full bg-[#091322] rounded-2xl overflow-hidden border border-white/15">
+            <img
+              src={activeShot.src}
+              alt={activeShot.alt}
+              className="w-full h-full object-cover"
+            />
 
-          {hasGallery ? (
-            <>
-              <button
-                type="button"
-                onClick={prevShot}
-                aria-label="Previous screenshot"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0b1625]/85 hover:bg-[#0b1625] text-white border border-white/20 shadow-md flex items-center justify-center transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-fire-400 cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={nextShot}
-                aria-label="Next screenshot"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0b1625]/85 hover:bg-[#0b1625] text-white border border-white/20 shadow-md flex items-center justify-center transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-fire-400 cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-              <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0b1625]/85 border border-white/15 text-slate-100 font-mono text-[11px]">
-                {shotIndex + 1} / {shots.length}
-              </div>
-            </>
-          ) : null}
-        </div>
-
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-slate-300">{activeShot.caption}</p>
-          {hasGallery ? (
-            <div
-              className="flex items-center gap-1.5"
-              role="tablist"
-              aria-label="Screenshot selector"
-            >
-              {shots.map((shot, idx) => (
+            {hasGallery ? (
+              <>
                 <button
-                  key={shot.src}
                   type="button"
-                  role="tab"
-                  aria-selected={idx === shotIndex}
-                  aria-label={`View screenshot ${idx + 1}: ${shot.caption}`}
-                  onClick={() => setShotIndex(idx)}
-                  className={`h-2 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-fire-400 cursor-pointer ${
-                    idx === shotIndex
-                      ? "w-6 bg-fire-500"
-                      : "w-2 bg-white/25 hover:bg-white/45"
-                  }`}
-                />
-              ))}
-            </div>
-          ) : null}
+                  onClick={prevShot}
+                  aria-label="Previous screenshot"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0b1625]/85 hover:bg-[#0b1625] text-white border border-white/20 shadow-md flex items-center justify-center transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-fire-400 cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextShot}
+                  aria-label="Next screenshot"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0b1625]/85 hover:bg-[#0b1625] text-white border border-white/20 shadow-md flex items-center justify-center transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-fire-400 cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+                <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0b1625]/85 border border-white/15 text-slate-100 font-mono text-[11px]">
+                  {shotIndex + 1} / {shots.length}
+                </div>
+              </>
+            ) : null}
+          </div>
+
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-slate-300">{activeShot.caption}</p>
+            {hasGallery ? (
+              <div
+                className="flex items-center gap-1.5"
+                role="tablist"
+                aria-label="Screenshot selector"
+              >
+                {shots.map((shot, idx) => (
+                  <button
+                    key={shot.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === shotIndex}
+                    aria-label={`View screenshot ${idx + 1}: ${shot.caption}`}
+                    onClick={() => setShotIndex(idx)}
+                    className={`h-2 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-fire-400 cursor-pointer ${
+                      idx === shotIndex
+                        ? "w-6 bg-fire-500"
+                        : "w-2 bg-white/25 hover:bg-white/45"
+                    }`}
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
-      </div>
+      ) : (
+        <ArchitectureVisual project={project} compact />
+      )}
 
       {/* Modal Detail Tabs */}
       <div

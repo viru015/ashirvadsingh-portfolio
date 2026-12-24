@@ -18,7 +18,7 @@ export const aboutBioDetails = {
   points: [
     "Studying B.Tech in Computer Science & Engineering (2026–2030) at Siksha 'O' Anusandhan (ITER), Bhubaneswar, Odisha, after completing schooling at Chinmaya Vidyalaya, Bokaro Steel City.",
     "Building practical end-to-end applications across full-stack web engineering (React, TypeScript, Java, Spring Boot, PostgreSQL, Supabase), native Android development (Kotlin, Jetpack Compose), and applied AI integrations.",
-    "Learning through independent product builds—Elyqor, DigKey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, IDEATE SENIOR (NIRMAN 6.0), DSA WAR 2026, and IEEE Techtonic.",
+    "Learning through independent product builds—Elyqor, VIRU Agent (AgentOS), Interview Copilot, DigKey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, IDEATE SENIOR (NIRMAN 6.0), DSA WAR 2026, and IEEE Techtonic.",
   ],
 };
 
@@ -54,7 +54,7 @@ export const aboutCards: AboutCardData[] = [
     summary:
       "Shipping independent software products and iterating rapidly in hackathon environments to solve practical problems and learn backend systems.",
     highlights: [
-      "4 featured projects: Elyqor, DigKey, DocBack, and CivicFix",
+      "6 featured builds: Elyqor, VIRU Agent (AgentOS), Interview Copilot, DigKey, DocBack, and CivicFix",
       "Hackathons & competitions including HackOUTR, Adaptics, DSA WAR 2026 & IEEE Techtonic",
       "Exploring API security, containerized services, and cloud deployments",
     ],
@@ -86,9 +86,9 @@ export const professionalProfile: ProfileOverviewItem[] = [
   {
     id: "projects",
     label: "Selected Projects",
-    value: "Elyqor · DigKey · DocBack · CivicFix",
+    value: "Elyqor · VIRU Agent · Interview Copilot · DigKey · DocBack · CivicFix",
     detail:
-      "Four shipped independent and team applications spanning AI voice interviews, Android wellbeing, document vaults, and civic tech",
+      "Six independent and team builds spanning AI voice interviews, agent infrastructure, Windows desktop copilots, Android wellbeing, document vaults, and civic tech",
   },
   {
     id: "hackathons",
@@ -272,6 +272,11 @@ export interface ProjectFeatureDetail {
   detail: string;
 }
 
+export interface ProjectArchNode {
+  label: string;
+  sub: string;
+}
+
 export interface ProjectItem {
   id: string;
   name: string;
@@ -291,11 +296,14 @@ export interface ProjectItem {
   challengesAndSolutions?: string[];
   tech: string[];
   github: string;
+  privateLabel?: string;
   liveUrl?: string;
   featured?: boolean;
+  span?: "full" | "half" | "third";
   highlight?: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  architectureNodes?: ProjectArchNode[];
   screenshots: ProjectScreenshot[];
 }
 
@@ -304,9 +312,9 @@ export const projectsData: ProjectItem[] = [
     id: "elyqor",
     name: "Elyqor",
     category: "AI-Powered Interview Platform",
-    subcategory: "Real-Time Voice & Interview Simulation",
+    subcategory: "Real-Time Voice & Text Interview Studio",
     description:
-      "Elyqor is an AI-powered interview preparation platform designed to simulate realistic interview experiences. It combines interactive voice-based and text-based interviews with AI-powered question generation, answer evaluation and performance feedback.",
+      "Elyqor is an AI-powered mock interview platform designed to simulate realistic technical and behavioral interviews. It combines interactive text-based and real-time voice interviews with AI question generation, contextual follow-ups, answer scoring, and a redesigned dark studio interface hosted on Cloudflare Pages.",
     problem:
       "Preparing for technical and behavioral interviews is challenging with static question lists that cannot hold a spoken conversation, adapt follow-up questions, or provide structured scoring.",
     purpose:
@@ -315,83 +323,244 @@ export const projectsData: ProjectItem[] = [
       "Built to combine full-stack Java/Python service engineering with real-time conversational voice AI so candidates can practice deliberately before actual interviews.",
     architecture: {
       frontend:
-        "React, TypeScript, and Tailwind CSS (Vite) single-page application featuring a written interview room, live voice studio with audio indicators, dashboard analytics, and browser-local camera preview.",
+        "React 18, TypeScript, Vite, and Tailwind CSS application deployed on Cloudflare Pages featuring a redesigned dark interview studio, live voice orb, analytics dashboard, and browser-local camera preview.",
       backend:
-        "Java 21 Spring Boot REST API and WebSocket voice relay (JWT + Google OAuth, Flyway migrations) paired with a Python FastAPI AI orchestration microservice.",
+        "Java 21 Spring Boot 3.3.5 REST API and WebSocket voice relay (JWT, Google OAuth 2.0 with PKCE, Flyway migrations) paired with a Python 3.11 FastAPI AI microservice hosted on Render.",
       database:
         "Managed Neon PostgreSQL storing user profiles, interview configurations, session transcripts, and structured evaluation reports.",
       ai:
-        "Gemini Live API powers real-time spoken voice interview sessions, while NVIDIA AI powers interview question generation, structured answer evaluation, and scoring.",
+        "Google Gemini Live powers real-time spoken voice interview conversations, while NVIDIA Nemotron powers text-based question generation, answer evaluation, and contextual follow-ups.",
     },
     features: [
       {
-        title: "Real-time voice interview sessions (Gemini Live)",
-        detail: "Interactive spoken interviewer responses and live conversational sessions with audio feedback.",
+        title: "Real-time voice interview studio (Gemini Live)",
+        detail: "Interactive spoken interviewer responses, live AI orb status, and microphone waveform indicators.",
       },
       {
-        title: "AI question generation & NVIDIA AI answer evaluation",
-        detail: "Generates role-tailored prompts and evaluates responses with structured scoring and feedback.",
+        title: "Text interviews & NVIDIA Nemotron evaluation",
+        detail: "Generates role-tailored prompts, scores responses across structured criteria, and asks contextual follow-ups.",
       },
       {
-        title: "Google OAuth & email/password authentication",
-        detail: "Supports signing in with Google OAuth or email and password with per-user session ownership.",
+        title: "Google OAuth 2.0 (PKCE) & JWT authentication",
+        detail: "Secure sign-in with Google OAuth or email/password and per-user session ownership.",
       },
       {
-        title: "Personalized dashboard, profile & interview setup",
-        detail: "Configure interview preferences and track completed sessions, scores, and focus areas.",
+        title: "Redesigned analytics dashboard & interview setup",
+        detail: "Track completed interviews, score progress over time, weak skill areas, and customize role/mode/difficulty.",
       },
       {
         title: "Local-only camera preview",
-        detail: "Optional webcam preview runs strictly in the local browser; camera video is never transmitted to the AI.",
+        detail: "Optional webcam preview runs strictly in the local browser; camera video is never sent to the backend or AI.",
       },
       {
-        title: "Production deployment",
-        detail: "Deployed live across frontend, Spring Boot backend, FastAPI AI service, and Neon PostgreSQL.",
+        title: "Distributed production deployment",
+        detail: "Frontend live on Cloudflare Pages (elyqor.pages.dev); Spring Boot backend and FastAPI AI service on Render; Neon PostgreSQL.",
       },
     ],
     challengesAndSolutions: [
+      "Migrated the frontend deployment to Cloudflare Pages while maintaining secure cross-origin communication with Render-hosted Spring Boot and FastAPI services.",
       "Kept webcam self-preview strictly local in the browser so candidates can check posture/framing without transmitting video streams to AI services.",
-      "Coordinated Java Spring Boot WebSocket/REST security with a dedicated Python FastAPI AI service to keep AI provider credentials server-side.",
     ],
     tech: [
-      "React",
+      "React 18",
       "TypeScript",
-      "Java",
+      "Java 21",
       "Spring Boot",
       "Python",
       "FastAPI",
-      "NVIDIA AI",
+      "NVIDIA Nemotron",
+      "Gemini Live",
       "Neon PostgreSQL",
-      "Gemini Live API",
+      "Cloudflare Pages",
     ],
     github: "https://github.com/viru015/ELYQOR",
-    liveUrl: "https://elyqor-frontend.onrender.com",
+    liveUrl: "https://elyqor.pages.dev/",
     featured: true,
-    highlight: "Real-Time AI Voice Interviewing",
+    span: "full",
+    highlight: "Updated UI · Cloudflare Pages",
     image: "/projects/elyqor.png",
-    imageAlt: "Elyqor live web application landing page and interview studio preview",
+    imageAlt: "Updated Elyqor dark studio landing page and interactive preview",
     screenshots: [
       {
         src: "/projects/elyqor.png",
-        alt: "Elyqor landing page and studio preview",
-        caption: "Live landing page and interactive Elyqor Studio preview.",
+        alt: "Updated Elyqor landing page and studio preview",
+        caption: "Redesigned Elyqor landing page ('PRACTICE, ENGINEERED.') and interactive Studio preview.",
       },
       {
         src: "/projects/elyqor-voice.png",
-        alt: "Elyqor real-time AI voice interview studio",
-        caption: "Real-time AI voice interview room with live interviewer orb and microphone status.",
+        alt: "Elyqor live voice interview studio",
+        caption: "Live AI voice interview room with synchronized speaking orb, waveform, and local-only camera preview.",
       },
       {
-        src: "/projects/elyqor-setup.png",
-        alt: "Elyqor interview setup screen",
-        caption: "Interview configuration for choosing text mode or real-time AI voice mode.",
+        src: "/projects/elyqor-pre-interview.png",
+        alt: "Elyqor mock interview configuration screen",
+        caption: "Pre-interview setup to configure mode (Text or Live Voice), role, seniority, difficulty, and pacing.",
       },
       {
         src: "/projects/elyqor-dashboard.png",
-        alt: "Elyqor dashboard and score progress",
-        caption: "Personalized dashboard tracking score progress and focus areas.",
+        alt: "Elyqor performance dashboard",
+        caption: "Updated dashboard tracking completed sessions, score progress over time, and focus areas.",
+      },
+      {
+        src: "/projects/elyqor-setup.png",
+        alt: "Elyqor workspace sign-in screen",
+        caption: "Redesigned workspace authentication screen supporting email/password and Google OAuth sign-in.",
       },
     ],
+  },
+  {
+    id: "viru-agent",
+    name: "VIRU Agent (AgentOS)",
+    category: "AI Agent Infrastructure",
+    subcategory: "Control Plane Monorepo · Phase 0 Foundation",
+    description:
+      "Production-oriented monorepo control plane for building, orchestrating, and monitoring reliable AI agents. Unites a Next.js developer dashboard, NestJS REST API, BullMQ execution worker on Valkey, multi-tenant PostgreSQL/Prisma schema, and a provider-neutral AI adapter layer.",
+    problem:
+      "Shipping reliable AI agents requires more than prompt scripts — it needs structured multi-tenant data isolation, async job queues, validated provider contracts, observability, and governance primitives from day one.",
+    purpose:
+      "To establish a clean, modular, strictly typed developer infrastructure foundation for agent control planes with honest separation between implemented foundation and future roadmap.",
+    whyBuilt:
+      "Built to architect production-grade backend systems, monorepo tooling (pnpm + Turborepo), queue workers, and multi-provider AI SDK integrations.",
+    architecture: {
+      frontend:
+        "Next.js 16 (App Router), React 19, Tailwind CSS 4 dark-first developer dashboard shell with workspace selector and eight module views, plus a typed public TypeScript SDK.",
+      backend:
+        "NestJS 12 REST API (`/api/v1`) with Zod validation, Swagger/OpenAPI docs, correlation IDs, redacted pino logging, and rate limiting, paired with a BullMQ 6 execution worker on Valkey 8.",
+      database:
+        "PostgreSQL 16 with Prisma 6 featuring a 14-model multi-tenant schema covering identity, sessions, workspaces, API keys, agents, versions, provider connections, and executions.",
+      ai:
+        "Provider-independent adapter contract behind the Vercel AI SDK supporting OpenAI, Anthropic, Google, OpenRouter, and OpenAI-compatible endpoints with deterministic routing.",
+    },
+    features: [
+      {
+        title: "Modular monorepo (3 apps, 10 packages)",
+        detail: "Structured with pnpm workspaces and Turborepo across API, worker, dashboard, and shared strict TypeScript packages.",
+      },
+      {
+        title: "14-model multi-tenant PostgreSQL schema",
+        detail: "Covers workspaces, memberships, API keys, agents/versions, provider connections, and execution events via Prisma 6.",
+      },
+      {
+        title: "Hardened NestJS API foundation",
+        detail: "Versioned `/api/v1` endpoints with health/readiness probes, unified error envelopes, OpenAPI docs, and redacted pino logs.",
+      },
+      {
+        title: "BullMQ + Valkey async worker foundation",
+        detail: "Schema-validated job registry, retry/backoff policy, graceful shutdown, and worker health probes.",
+      },
+      {
+        title: "Provider-neutral AI adapter & governance",
+        detail: "Unified adapter contract for OpenAI, Anthropic, Google & OpenRouter plus permission-checked tool registry schemas.",
+      },
+      {
+        title: "Docker Compose & GitHub Actions CI",
+        detail: "Containerized PostgreSQL + Valkey with health checks, multi-stage Dockerfiles, Render blueprint, and automated CI checks.",
+      },
+    ],
+    challengesAndSolutions: [
+      "Enforced strict workspace scoping, credential encryption schemas, and redacted logging right in the foundation layer before implementing runtime execution.",
+      "Phase 0 status is explicitly documented — foundation, schema, API, worker shell, dashboard shell, SDK, and CI are verified while live agent execution remains on the roadmap.",
+    ],
+    tech: [
+      "TypeScript",
+      "Next.js 16",
+      "NestJS 12",
+      "BullMQ",
+      "Valkey",
+      "PostgreSQL 16",
+      "Prisma 6",
+      "Vercel AI SDK",
+      "Docker",
+      "Turborepo",
+    ],
+    github: "",
+    privateLabel: "Private Repository",
+    span: "half",
+    highlight: "Monorepo · Phase 0",
+    architectureNodes: [
+      { label: "Dashboard & SDK", sub: "Next.js 16 · TS" },
+      { label: "API Service", sub: "NestJS 12 · OpenAPI" },
+      { label: "Queue & Worker", sub: "BullMQ 6 · Valkey 8" },
+      { label: "Data & AI", sub: "Postgres 16 · Vercel AI" },
+    ],
+    screenshots: [],
+  },
+  {
+    id: "interview-copilot",
+    name: "Interview Copilot",
+    category: "Windows Desktop AI App",
+    subcategory: "Tauri 2 + Rust · Paired with Admin Copilot",
+    description:
+      "AI-powered interview practice, meeting copilot, and real-interview assistant for Windows desktop (v2.1.1). Captures system audio and mic locally via WASAPI + whisper.cpp, streams low-latency AI answers, renders a translucent floating overlay HUD, and pairs with Cloudflare Workers + D1 and the Admin Copilot control center.",
+    problem:
+      "During fast-paced practice sessions and live technical discussions, switching tabs or waiting on slow cloud transcription breaks focus and flow.",
+    purpose:
+      "To provide local-first speech transcription, context-aware streaming AI responses, a distraction-free floating overlay, and secure cloud-backed licensing and account management.",
+    whyBuilt:
+      "Built to explore native Windows desktop engineering with Tauri 2 + Rust, low-latency audio/streaming pipelines, Windows DPAPI security, and Cloudflare edge APIs.",
+    architecture: {
+      frontend:
+        "React 19, TypeScript, and Tailwind CSS 4 unified monochrome UI (`#09090B` / `#121215`) powering the main workspace, floating overlay HUD (Compact / Expanded / Minimal), and companion Admin Copilot console.",
+      backend:
+        "Tauri 2 + Rust native core handling WASAPI system/mic capture (16 kHz mono), local `whisper.cpp` transcription, `ContextManager` brief injection, hotkeys, and Cloudflare Workers edge API (`PBKDF2-SHA256`, `HS256` JWTs).",
+      database:
+        "Cloudflare D1 SQLite edge storage for users, delegated admins, licenses, device bindings, and security logs, with Windows DPAPI encryption for local session tokens.",
+      ai:
+        "Defaults to Google Gemini (`gemini-3.5-flash-lite`) with streaming Markdown and `thinkingBudget: 0`, plus NVIDIA Nemotron, 100% local Ollama, and custom OpenAI-compatible endpoints.",
+    },
+    features: [
+      {
+        title: "Pre-meeting setup & context injection",
+        detail: "Paste job descriptions, project architecture, or custom instructions (`8,000` chars) to guide both live speech and manual questions.",
+      },
+      {
+        title: "Local WASAPI + whisper.cpp transcription",
+        detail: "Captures system audio & microphone at 16 kHz with multi-threaded local transcription and automatic question detection.",
+      },
+      {
+        title: "Multi-provider streaming AI answers",
+        detail: "Progressive Markdown streaming via Gemini, NVIDIA Nemotron, local Ollama, or custom OpenAI-compatible APIs.",
+      },
+      {
+        title: "Floating overlay HUD & stealth controls",
+        detail: "Compact/Expanded/Minimal overlay, auto-scroll, quick refine chips, `WDA_EXCLUDEFROMCAPTURE` exclusion, panic hide, and system tray controls.",
+      },
+      {
+        title: "Resume import & personalization",
+        detail: "Native Windows picker for PDF, DOCX, TXT, and Markdown resumes with user-reviewed extraction and question-driven context selection.",
+      },
+      {
+        title: "Cloudflare Workers + Admin Copilot",
+        detail: "Edge auth with rotating refresh tokens, single-device binding, lockout rules, DPAPI token storage, and delegated Admin Copilot management.",
+      },
+    ],
+    challengesAndSolutions: [
+      "Tuned low-latency streaming with `0.45s` speech silence finalization, `0.25s` dispatch spacing, HTTP keep-alive pooling, and confirmed in-flight request cancellation.",
+      "Protected both desktop apps with direct Cloudflare Workers + D1 authentication, Windows DPAPI encrypted tokens, and separate Owner/Admin lifecycle controls.",
+    ],
+    tech: [
+      "Tauri 2",
+      "Rust",
+      "React 19",
+      "TypeScript",
+      "whisper.cpp",
+      "Google Gemini",
+      "Ollama",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Windows DPAPI",
+    ],
+    github: "",
+    privateLabel: "Private Repo · v2.1.1",
+    span: "half",
+    highlight: "Windows x64 · Tauri 2",
+    architectureNodes: [
+      { label: "Audio & ASR", sub: "WASAPI · whisper.cpp" },
+      { label: "Desktop Core", sub: "Tauri 2 · Rust · React 19" },
+      { label: "Streaming AI", sub: "Gemini · Nemotron · Ollama" },
+      { label: "Cloud & Admin", sub: "CF Workers · D1 · DPAPI" },
+    ],
+    screenshots: [],
   },
   {
     id: "digkey",
@@ -1021,7 +1190,7 @@ export const projectMilestones: MilestoneItem[] = [
     learned:
       "Designing clear service boundaries early makes iterating on AI prompts and schemas independent from UI and auth security.",
     links: {
-      liveUrl: "https://elyqor-frontend.onrender.com",
+      liveUrl: "https://elyqor.pages.dev/",
       github: "https://github.com/viru015/ELYQOR",
     },
   },
@@ -1043,7 +1212,7 @@ export const projectMilestones: MilestoneItem[] = [
     learned:
       "Handling WebSocket origins, OAuth redirects, and browser-only media boundaries requires explicit contracts across backend and frontend.",
     links: {
-      liveUrl: "https://elyqor-frontend.onrender.com",
+      liveUrl: "https://elyqor.pages.dev/",
       github: "https://github.com/viru015/ELYQOR",
     },
   },
@@ -1065,7 +1234,7 @@ export const projectMilestones: MilestoneItem[] = [
     learned:
       "Production deployments surface real-world edge cases like browser bfcache and cross-origin WebSocket config that local dev environments rarely expose.",
     links: {
-      liveUrl: "https://elyqor-frontend.onrender.com",
+      liveUrl: "https://elyqor.pages.dev/",
       github: "https://github.com/viru015/ELYQOR",
     },
   },
