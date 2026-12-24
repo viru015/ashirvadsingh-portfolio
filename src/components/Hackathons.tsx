@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CalendarCheck, Code2, Info, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  CalendarCheck,
+  Code2,
+  ExternalLink,
+  Info,
+  MapPin,
+  Users,
+  X,
+} from "lucide-react";
 import { hackathonEvents } from "../data/portfolioData";
 import Modal from "./ui/Modal";
 
@@ -27,8 +37,9 @@ export default function Hackathons() {
             </div>
             <h2 className="section-title mb-3">Hackathons &amp; Activities</h2>
             <p className="section-subtitle">
-              Events I&apos;ve participated in — click any entry for verified
-              participation details and technologies used.
+              Verified hackathons, coding competitions, and technical events —
+              click any entry for certificate details, team info, and project
+              contributions.
             </p>
           </div>
 
@@ -43,7 +54,7 @@ export default function Hackathons() {
                 key={event.id}
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ delay: i * 0.05 }}
                 whileHover={{ y: -3 }}
                 className="relative mb-9 last:mb-0"
               >
@@ -60,10 +71,16 @@ export default function Hackathons() {
                       <span className="font-mono text-[11px] font-semibold text-fire-300 uppercase tracking-wider">
                         {event.role}
                       </span>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {event.associationLabel && (
                           <span className="font-mono text-[11px] bg-fire-500/15 text-fire-300 px-2.5 py-0.5 rounded border border-fire-400/25 font-medium">
                             {event.associationLabel}
+                          </span>
+                        )}
+                        {event.certificateImage && (
+                          <span className="font-mono text-[11px] bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-400/25 inline-flex items-center gap-1">
+                            <Award className="w-3 h-3" />
+                            Verified
                           </span>
                         )}
                         <span className="font-mono text-[11px] font-medium text-fire-300 inline-flex items-center gap-0.5 group-hover:underline">
@@ -71,9 +88,29 @@ export default function Hackathons() {
                         </span>
                       </div>
                     </div>
+
                     <h3 className="font-serif text-xl md:text-2xl font-medium text-slate-50 mb-1.5">
                       {event.name}
                     </h3>
+
+                    {(event.date || event.team || event.location) && (
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-2 font-mono text-[11px] text-slate-300">
+                        {event.date && <span>{event.date}</span>}
+                        {event.team && (
+                          <span className="inline-flex items-center gap-1">
+                            <Users className="w-3 h-3 text-fire-300" />
+                            Team: {event.team}
+                          </span>
+                        )}
+                        {event.location && (
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="w-3 h-3 text-fire-300" />
+                            {event.location}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
                     <p className="text-slate-300 text-sm leading-relaxed">
                       {event.shortDescription}
                     </p>
@@ -100,10 +137,41 @@ export default function Hackathons() {
             ? `Organizer: ${selectedEvent.organizer}`
             : "Verified participation"
         }
-        maxWidthClass="max-w-2xl"
+        maxWidthClass="max-w-3xl"
       >
         {selectedEvent && (
           <div className="space-y-4">
+            {(selectedEvent.date ||
+              selectedEvent.team ||
+              selectedEvent.location ||
+              selectedEvent.achievement) && (
+              <div className="flex flex-wrap gap-2">
+                {selectedEvent.date && (
+                  <span className="px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/15 font-mono text-[11px] text-slate-200">
+                    {selectedEvent.date}
+                  </span>
+                )}
+                {selectedEvent.location && (
+                  <span className="px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/15 font-mono text-[11px] text-slate-200 inline-flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-fire-300" />
+                    {selectedEvent.location}
+                  </span>
+                )}
+                {selectedEvent.team && (
+                  <span className="px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/15 font-mono text-[11px] text-slate-200 inline-flex items-center gap-1">
+                    <Users className="w-3 h-3 text-fire-300" />
+                    Team: {selectedEvent.team}
+                  </span>
+                )}
+                {selectedEvent.achievement && (
+                  <span className="px-2.5 py-1 rounded-md bg-fire-500/15 border border-fire-400/30 font-mono text-[11px] text-fire-300 inline-flex items-center gap-1">
+                    <Award className="w-3 h-3" />
+                    {selectedEvent.achievement}
+                  </span>
+                )}
+              </div>
+            )}
+
             <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
               <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
                 <CalendarCheck className="w-4 h-4 text-fire-400" />
@@ -123,6 +191,60 @@ export default function Hackathons() {
                 {selectedEvent.contribution}
               </p>
             </div>
+
+            {selectedEvent.certificateImage && (
+              <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                    <Award className="w-4 h-4 text-fire-400" />
+                    Certificate
+                  </div>
+                  {selectedEvent.certificateFile && (
+                    <a
+                      href={selectedEvent.certificateFile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-[11px] text-fire-300 hover:underline inline-flex items-center gap-1"
+                    >
+                      Open original <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
+                <div className="rounded-xl overflow-hidden border border-white/15 bg-[#060f1d] p-1.5">
+                  <img
+                    src={selectedEvent.certificateImage}
+                    alt={selectedEvent.certificateAlt ?? `${selectedEvent.name} certificate`}
+                    className="w-full max-h-[340px] object-contain mx-auto rounded-lg"
+                  />
+                </div>
+              </div>
+            )}
+
+            {selectedEvent.photos && selectedEvent.photos.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Event Photos
+                </div>
+                <div className="grid sm:grid-cols-3 gap-3">
+                  {selectedEvent.photos.map((photo) => (
+                    <figure
+                      key={photo.src}
+                      className="rounded-xl overflow-hidden border border-white/15 bg-white/[0.03]"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        className="w-full aspect-[4/3] object-cover"
+                      />
+                      <figcaption className="p-2 text-[11px] text-slate-300 leading-snug">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {selectedEvent.associatedProjectId ? (
               <div className="p-4 rounded-2xl bg-fire-500/10 border border-fire-400/25 flex flex-wrap items-center justify-between gap-3">

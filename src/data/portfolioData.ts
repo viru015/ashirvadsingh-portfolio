@@ -18,7 +18,7 @@ export const aboutBioDetails = {
   points: [
     "Studying B.Tech in Computer Science & Engineering (2026–2030) at Siksha 'O' Anusandhan (ITER), Bhubaneswar, Odisha, after completing schooling at Chinmaya Vidyalaya, Bokaro Steel City.",
     "Building practical end-to-end applications across full-stack web engineering (React, TypeScript, Java, Spring Boot, PostgreSQL, Supabase), native Android development (Kotlin, Jetpack Compose), and applied AI integrations.",
-    "Learning through independent product builds—Elyqor, DigKey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons such as HackOUTR, Odisha AI Hackathon, Silicon University IDEATE SR, and IEEE Tectonic.",
+    "Learning through independent product builds—Elyqor, DigKey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, HackerRank Orchestrate, IDEATE SENIOR (NIRMAN 6.0), and IEEE Techtonic.",
   ],
 };
 
@@ -55,7 +55,7 @@ export const aboutCards: AboutCardData[] = [
       "Shipping independent software products and iterating rapidly in hackathon environments to solve practical problems and learn backend systems.",
     highlights: [
       "4 featured projects: Elyqor, DigKey, DocBack, and CivicFix",
-      "4 technical events: HackOUTR, Odisha AI Hackathon, IDEATE SR, IEEE Tectonic",
+      "Hackathons & competitions including HackOUTR, Adaptics, HackerRank Orchestrate, DSA WAR & IEEE Techtonic",
       "Exploring API security, containerized services, and cloud deployments",
     ],
   },
@@ -93,7 +93,7 @@ export const professionalProfile: ProfileOverviewItem[] = [
   {
     id: "hackathons",
     label: "Hackathon Participation",
-    value: "HackOUTR · Odisha AI Hackathon · IDEATE SR · IEEE Tectonic",
+    value: "HackOUTR · Adaptics · HackerRank Orchestrate · IDEATE SENIOR · IEEE Techtonic",
     detail:
       "Rapid prototyping, multilingual civic mapping, AI ideation, and multi-round algorithmic problem solving",
   },
@@ -550,36 +550,219 @@ export const projectsData: ProjectItem[] = [
   },
 ];
 
+export interface HackathonPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface HackathonEvent {
   id: string;
   name: string;
   role: string;
   organizer: string | null;
+  date?: string;
+  location?: string;
+  team?: string;
+  achievement?: string;
   associatedProjectId: string | null;
   associationLabel: string | null;
   shortDescription: string;
   participatedIn: string;
   contribution: string;
   technologies: string[];
+  certificateImage?: string;
+  certificateFile?: string;
+  certificateAlt?: string;
+  photos?: HackathonPhoto[];
   mediaNote: string;
 }
 
 export const hackathonEvents: HackathonEvent[] = [
   {
     id: "hackoutr",
-    name: "HackOUTR",
-    role: "Participant",
-    organizer: "OUTR (HackOUTR)",
+    name: "HACKFEST 2026 — HackOUTR",
+    role: "Participant · Software Hackathon",
+    organizer: "Technical Society (TechSoc), Odisha University of Technology and Research (OUTR)",
+    date: "2026",
+    location: "OUTR, Bhubaneswar",
+    team: "GIT PUSH PRAY",
     associatedProjectId: "civicfix",
     associationLabel: "Project: CivicFix",
     shortDescription:
-      "Built CivicFix — a civic complaint-management platform with multilingual voice input (Odia, Hindi, English), photo evidence, GPS location, OpenStreetMap integration, and AI-assisted complaint classification.",
+      "Competed with Team GIT PUSH PRAY building CivicFix — a civic complaint-management platform with multilingual voice input (Odia, Hindi, English), photo evidence, GPS location, OpenStreetMap integration, and AI-assisted classification.",
     participatedIn:
-      "Participated in HackOUTR building CivicFix to streamline reporting and tracking of local civic complaints.",
+      "Participated in the Software Hackathon during HACKFEST 2026 organized by the Technical Society (TechSoc) at Odisha University of Technology and Research (OUTR), Bhubaneswar, as part of Team GIT PUSH PRAY.",
     contribution:
       "Contributed to building the CivicFix platform covering multilingual submissions, voice input (Odia, Hindi, English), photo evidence, GPS location capture, OpenStreetMap mapping, and AI-assisted classification.",
     technologies: ["React", "TypeScript", "Supabase", "OpenStreetMap", "AI integration"],
-    mediaNote: "No event photos or certificates are attached for this entry.",
+    certificateImage: "/certificates/hackfest-2026-hackoutr.webp",
+    certificateFile: "/certificates/hackfest-2026-hackoutr.webp",
+    certificateAlt: "HACKFEST 2026 Software Hackathon Certificate of Participation — Ashirvad Kumar Singh, Team GIT PUSH PRAY",
+    photos: [
+      {
+        src: "/hackathons/hackoutr-1.webp",
+        alt: "Team GIT PUSH PRAY working at HACKFEST 2026 HackOUTR",
+        caption: "Collaborating with Team GIT PUSH PRAY on CivicFix at HACKFEST 2026.",
+      },
+      {
+        src: "/hackathons/hackoutr-2.webp",
+        alt: "HackOUTR hackathon hall session",
+        caption: "Discussing architecture and implementation during the hackathon floor session.",
+      },
+      {
+        src: "/hackathons/hackoutr-3.webp",
+        alt: "Team reviewing CivicFix demo during HackOUTR",
+        caption: "Reviewing and testing the CivicFix prototype together at OUTR.",
+      },
+    ],
+    mediaNote: "Certificate of Participation and event photographs from HACKFEST 2026 (OUTR) are attached.",
+  },
+  {
+    id: "adaptics-open-innovation",
+    name: "Adaptics Open Innovation Hackathon",
+    role: "Participant",
+    organizer: "Adaptics & Makers Need More (MnM) · via Unstop",
+    date: "20 – 22 December 2026",
+    associatedProjectId: null,
+    associationLabel: null,
+    shortDescription:
+      "Participated in the Adaptics Open Innovation Hackathon exploring how to build, customise, and release AI models.",
+    participatedIn:
+      "Participated in the Adaptics Open Innovation Hackathon presented by Makers Need More (MnM) in partnership with Adaption, .xyz, .cv, and Unstop from 20–22 December 2026.",
+    contribution:
+      "Explored workflows for building, customising, and releasing AI models while rapidly prototyping practical AI ideas.",
+    technologies: ["AI Models", "AI Customisation", "Applied AI"],
+    certificateImage: "/certificates/adaptics-open-innovation.webp",
+    certificateFile: "/certificates/adaptics-open-innovation.webp",
+    certificateAlt: "Adaptics Open Innovation Hackathon Certificate of Participation — Ashirvad Kumar Singh",
+    mediaNote: "Verified Certificate of Participation (20–22 December 2026) attached.",
+  },
+  {
+    id: "hackerrank-orchestrate",
+    name: "HackerRank Orchestrate",
+    role: "Achievement · AI Agent Challenge",
+    organizer: "HackerRank",
+    date: "December 2026",
+    achievement: "Final Rank #2628 / 4,459",
+    associatedProjectId: null,
+    associationLabel: "Rank #2628 / 4,459",
+    shortDescription:
+      "Built and deployed an AI agent in the December 2026 edition of HackerRank's Orchestrate, finishing at rank #2628 out of 4,459 participants.",
+    participatedIn:
+      "Participated in the December 2026 edition of HackerRank's Orchestrate focused on building and deploying an AI agent.",
+    contribution:
+      "Designed, built, and deployed a working AI agent evaluated on HackerRank, earning a verified final rank of #2628 out of 4,459 participants.",
+    technologies: ["AI Agents", "Deployment", "Problem-Solving"],
+    certificateImage: "/certificates/hackerrank-orchestrate.webp",
+    certificateFile: "/certificates/hackerrank-orchestrate.webp",
+    certificateAlt: "HackerRank Orchestrate Certificate of Achievement — Final Rank #2628 / 4,459",
+    mediaNote: "Verified HackerRank Certificate of Achievement attached.",
+  },
+  {
+    id: "echo-engineers",
+    name: "ECHO ENGINEERS Challenge",
+    role: "Participant",
+    organizer: "ECHO ENGINEERS · Powered by Unstop",
+    date: "17 – 23 December 2026",
+    team: "ashirvadsingh015",
+    associatedProjectId: null,
+    associationLabel: null,
+    shortDescription:
+      "Participated in the Submission round organized by ECHO ENGINEERS through Unstop as Team ashirvadsingh015.",
+    participatedIn:
+      "Participated in the Submission through Unstop event organized by ECHO ENGINEERS between 17 December and 23 December 2026, representing Siksha 'O' Anusandhan (SOA) University, Odisha as Team ashirvadsingh015.",
+    contribution:
+      "Prepared and submitted the project entry for evaluation through the Unstop platform.",
+    technologies: ["Software Development", "Solution Design", "Rapid Prototyping"],
+    certificateImage: "/certificates/echo-engineers.webp",
+    certificateFile: "/certificates/echo-engineers.pdf",
+    certificateAlt: "ECHO ENGINEERS Certificate of Participation — Ashirvad Kumar Singh",
+    mediaNote: "Verified Certificate of Participation (PDF) attached.",
+  },
+  {
+    id: "ideate-sr",
+    name: "IDEATE SENIOR — NIRMAN 6.0",
+    role: "Participant",
+    organizer: "Silicon Innovation and Promotion Cell (SIPC), Silicon University",
+    date: "27 – 29 November 2026",
+    location: "Silicon University, Odisha",
+    associatedProjectId: null,
+    associationLabel: null,
+    shortDescription:
+      "Participated in IDEATE SENIOR held as part of NIRMAN 6.0 at Silicon University, Odisha, focused on innovative software and engineering ideas.",
+    participatedIn:
+      "Participated in IDEATE SENIOR during NIRMAN 6.0, organized by the Silicon Innovation and Promotion Cell (SIPC) at Silicon University, Odisha from 27th–29th November 2026.",
+    contribution:
+      "Developed and presented structured software solution concepts addressing practical user needs.",
+    technologies: ["Software Design", "Ideation", "Problem-Solving"],
+    certificateImage: "/certificates/ideate-senior-nirman-6.webp",
+    certificateFile: "/certificates/ideate-senior-nirman-6.pdf",
+    certificateAlt: "IDEATE SENIOR NIRMAN 6.0 eCertificate — Silicon University, Odisha",
+    mediaNote: "Verified eCertificate (PDF) from Silicon University attached.",
+  },
+  {
+    id: "dsa-war-2026",
+    name: "DSA WAR 2026",
+    role: "Achievement · Coding Competition",
+    organizer: "DEVENGERS · via Unstop",
+    date: "2026",
+    achievement: "Certificate of Achievement · DSA Round",
+    associatedProjectId: null,
+    associationLabel: null,
+    shortDescription:
+      "Recognized with a Certificate of Achievement for performance in the DSA Round of DSA WAR 2026 organized by DEVENGERS.",
+    participatedIn:
+      "Competed in DSA WAR 2026 organized by DEVENGERS on Unstop, demonstrating algorithmic thinking in the DSA Round.",
+    contribution:
+      "Solved timed data structures and algorithms problems, earning recognition for excellence and problem-solving skills.",
+    technologies: ["Data Structures", "Algorithms", "Problem-Solving"],
+    certificateImage: "/certificates/dsa-war-2026.webp",
+    certificateFile: "/certificates/dsa-war-2026.pdf",
+    certificateAlt: "DSA WAR 2026 Certificate of Achievement — DEVENGERS",
+    mediaNote: "Verified Certificate of Achievement (PDF) attached.",
+  },
+  {
+    id: "ieee-techtonic",
+    name: "IEEE Techtonic",
+    role: "Participant",
+    organizer: "IEEE SOA Student Branch & IEEE SOA Computer Society Chapter",
+    date: "16 October 2026",
+    location: "ITER, Siksha 'O' Anusandhan",
+    associatedProjectId: null,
+    associationLabel: null,
+    shortDescription:
+      "Participated in IEEE Techtonic — a five-round challenge of decoding, logic, technical problem-solving, and quick thinking at ITER.",
+    participatedIn:
+      "Participated in IEEE Techtonic, a five-round challenge organized by the IEEE SOA Student Branch and IEEE SOA Computer Society Student Branch Chapter on 16th October 2026 at ITER, Siksha 'O' Anusandhan.",
+    contribution:
+      "Competed across decoding, logic, technical problem-solving, and quick-thinking challenge rounds.",
+    technologies: ["Logic", "Decoding", "Technical Problem-Solving"],
+    certificateImage: "/certificates/ieee-techtonic.webp",
+    certificateFile: "/certificates/ieee-techtonic.webp",
+    certificateAlt: "IEEE Techtonic Certificate of Participation — Ashirvad Kumar Singh",
+    mediaNote: "Verified Certificate of Participation (16 October 2026) attached.",
+  },
+  {
+    id: "urja-gtbit",
+    name: "URJA",
+    role: "Participant",
+    organizer: "Guru Tegh Bahadur Institute of Technology (GTBIT), New Delhi · via Unstop",
+    date: "2026",
+    location: "GTBIT, New Delhi",
+    associatedProjectId: null,
+    associationLabel: null,
+    shortDescription:
+      "Participated in URJA — Understanding, Responsibility, Judgement and Action, organized by GTBIT, New Delhi via Unstop.",
+    participatedIn:
+      "Represented Siksha 'O' Anusandhan (SOA) University, Odisha in URJA – Understanding, Responsibility, Judgement and Action organized by Guru Tegh Bahadur Institute of Technology (GTBIT), New Delhi.",
+    contribution:
+      "Engaged in analytical judgement and structured problem-solving rounds.",
+    technologies: ["Analytical Thinking", "Decision-Making"],
+    certificateImage: "/certificates/urja-gtbit.webp",
+    certificateFile: "/certificates/urja-gtbit.pdf",
+    certificateAlt: "URJA Certificate of Participation — GTBIT, New Delhi",
+    mediaNote: "Verified Certificate of Participation (PDF) attached.",
   },
   {
     id: "odisha-ai-hackathon",
@@ -597,37 +780,168 @@ export const hackathonEvents: HackathonEvent[] = [
     technologies: ["AI-powered applications", "Software development"],
     mediaNote: "No event photos or certificates are attached for this entry.",
   },
+];
+
+export type CertificateCategory = "Hackathons" | "Competitions" | "Events & Sessions";
+export type CertificateType = "Achievement" | "Participation";
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  recipient: string;
+  type: CertificateType;
+  category: CertificateCategory;
+  highlight?: string;
+  description: string;
+  previewImage: string;
+  fileUrl: string;
+  fileFormat: "PDF" | "Image";
+  downloadName: string;
+}
+
+export const certificatesData: CertificateItem[] = [
   {
-    id: "ideate-sr",
-    name: "Silicon University IDEATE SR",
-    role: "Participant",
-    organizer: "Silicon University",
-    associatedProjectId: null,
-    associationLabel: null,
-    shortDescription:
-      "Participated in IDEATE SR at Silicon University, focused on innovative software development ideas.",
-    participatedIn:
-      "Participated in IDEATE SR hosted at Silicon University, centered on software ideation and solution design.",
-    contribution:
-      "Developed and presented software solution ideas addressing practical user needs.",
-    technologies: ["Software design", "Problem-solving"],
-    mediaNote: "No event photos or certificates are attached for this entry.",
+    id: "hackerrank-orchestrate",
+    title: "HackerRank Orchestrate",
+    issuer: "HackerRank",
+    date: "December 2026",
+    recipient: "Ashirvad Singh",
+    type: "Achievement",
+    category: "Competitions",
+    highlight: "Final Rank #2628 / 4,459",
+    description:
+      "Awarded for participating in the December 2026 edition of HackerRank's Orchestrate by building and deploying an AI agent, verified by HackerRank with a final rank of #2628 out of 4,459 participants.",
+    previewImage: "/certificates/hackerrank-orchestrate.webp",
+    fileUrl: "/certificates/hackerrank-orchestrate.webp",
+    fileFormat: "Image",
+    downloadName: "Ashirvad-Singh-HackerRank-Orchestrate.webp",
   },
   {
-    id: "ieee-tectonic",
-    name: "IEEE Tectonic",
-    role: "Participant",
-    organizer: "IEEE",
-    associatedProjectId: null,
-    associationLabel: null,
-    shortDescription:
-      "Participated in IEEE Tectonic, a technical event focused on engineering and technology solutions.",
-    participatedIn:
-      "Participated in IEEE Tectonic, engaging in engineering and technology problem-solving activities.",
-    contribution:
-      "Collaborated on technical engineering challenges and applied software concepts during the event.",
-    technologies: ["Engineering", "Software development"],
-    mediaNote: "No event photos or certificates are attached for this entry.",
+    id: "dsa-war-2026",
+    title: "DSA WAR 2026",
+    issuer: "DEVENGERS · via Unstop",
+    date: "2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Achievement",
+    category: "Competitions",
+    highlight: "DSA Round Performance",
+    description:
+      "Certificate of Achievement presented for outstanding performance in DSA WAR 2026 and strong performance in the DSA Round, recognizing dedication and problem-solving skills.",
+    previewImage: "/certificates/dsa-war-2026.webp",
+    fileUrl: "/certificates/dsa-war-2026.pdf",
+    fileFormat: "PDF",
+    downloadName: "Ashirvad-Kumar-Singh-DSA-WAR-2026.pdf",
+  },
+  {
+    id: "hackfest-2026-hackoutr",
+    title: "HACKFEST 2026 — Software Hackathon",
+    issuer: "Technical Society (TechSoc), OUTR, Bhubaneswar",
+    date: "2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Participation",
+    category: "Hackathons",
+    highlight: "Team: GIT PUSH PRAY",
+    description:
+      "Certificate of Participation for competing in the Software Hackathon during HACKFEST 2026 (HackOUTR) organized by the Technical Society at Odisha University of Technology and Research, Bhubaneswar, building CivicFix.",
+    previewImage: "/certificates/hackfest-2026-hackoutr.webp",
+    fileUrl: "/certificates/hackfest-2026-hackoutr.webp",
+    fileFormat: "Image",
+    downloadName: "Ashirvad-Kumar-Singh-HACKFEST-2026-HackOUTR.webp",
+  },
+  {
+    id: "adaptics-open-innovation",
+    title: "Adaptics Open Innovation Hackathon",
+    issuer: "Adaptics & Makers Need More (MnM) · via Unstop",
+    date: "20 – 22 December 2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Participation",
+    category: "Hackathons",
+    description:
+      "Certificate of Participation for exploring how to build, customise, and release AI models during the Adaptics Open Innovation Hackathon presented by Makers Need More.",
+    previewImage: "/certificates/adaptics-open-innovation.webp",
+    fileUrl: "/certificates/adaptics-open-innovation.webp",
+    fileFormat: "Image",
+    downloadName: "Ashirvad-Kumar-Singh-Adaptics-Hackathon.webp",
+  },
+  {
+    id: "echo-engineers",
+    title: "ECHO ENGINEERS — Submission Round",
+    issuer: "ECHO ENGINEERS · Powered by Unstop",
+    date: "17 – 23 December 2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Participation",
+    category: "Hackathons",
+    highlight: "Team: ashirvadsingh015",
+    description:
+      "Certificate of Participation from ECHO ENGINEERS powered by Unstop for representing Siksha 'O' Anusandhan (SOA) University, Odisha as Team ashirvadsingh015.",
+    previewImage: "/certificates/echo-engineers.webp",
+    fileUrl: "/certificates/echo-engineers.pdf",
+    fileFormat: "PDF",
+    downloadName: "Ashirvad-Kumar-Singh-ECHO-ENGINEERS.pdf",
+  },
+  {
+    id: "ideate-senior-nirman-6",
+    title: "IDEATE SENIOR — NIRMAN 6.0",
+    issuer: "SIPC, Silicon University, Odisha",
+    date: "27 – 29 November 2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Participation",
+    category: "Events & Sessions",
+    description:
+      "eCertificate of Participation in IDEATE SENIOR held as part of NIRMAN 6.0, organized by the Silicon Innovation and Promotion Cell at Silicon University, Odisha.",
+    previewImage: "/certificates/ideate-senior-nirman-6.webp",
+    fileUrl: "/certificates/ideate-senior-nirman-6.pdf",
+    fileFormat: "PDF",
+    downloadName: "Ashirvad-Kumar-Singh-IDEATE-SENIOR-NIRMAN-6.pdf",
+  },
+  {
+    id: "urja-gtbit",
+    title: "URJA — Judgement & Action",
+    issuer: "GTBIT, New Delhi · via Unstop",
+    date: "2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Participation",
+    category: "Competitions",
+    description:
+      "Certificate of Participation for representing Siksha 'O' Anusandhan (SOA) University, Odisha in URJA – Understanding, Responsibility, Judgement and Action organized by Guru Tegh Bahadur Institute of Technology (GTBIT), New Delhi.",
+    previewImage: "/certificates/urja-gtbit.webp",
+    fileUrl: "/certificates/urja-gtbit.pdf",
+    fileFormat: "PDF",
+    downloadName: "Ashirvad-Kumar-Singh-URJA-GTBIT.pdf",
+  },
+  {
+    id: "ieee-techtonic",
+    title: "IEEE Techtonic",
+    issuer: "IEEE SOA Student Branch & CS Chapter",
+    date: "16 October 2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Participation",
+    category: "Events & Sessions",
+    highlight: "5-Round Tech Challenge",
+    description:
+      "Certificate of Participation for competing in IEEE Techtonic, a five-round challenge of decoding, logic, technical problem-solving, and quick thinking at ITER, Siksha 'O' Anusandhan.",
+    previewImage: "/certificates/ieee-techtonic.webp",
+    fileUrl: "/certificates/ieee-techtonic.webp",
+    fileFormat: "Image",
+    downloadName: "Ashirvad-Kumar-Singh-IEEE-Techtonic.webp",
+  },
+  {
+    id: "codex-elevate",
+    title: "ELEVATE – The Age of Super Intelligence",
+    issuer: "CODEX, ITER, Siksha 'O' Anusandhan",
+    date: "9 October 2026",
+    recipient: "Ashirvad Kumar Singh",
+    type: "Participation",
+    category: "Events & Sessions",
+    highlight: "Guest Session · Mr. Biswajeet Parija",
+    description:
+      "Certificate of Participation for attending ELEVATE – The Age of Super Intelligence conducted by CODEX at ITER, featuring a guest session by Mr. Biswajeet Parija (Senior Manager, MSD and Co-founder, CODEX).",
+    previewImage: "/certificates/codex-elevate.webp",
+    fileUrl: "/certificates/codex-elevate.webp",
+    fileFormat: "Image",
+    downloadName: "Ashirvad-Kumar-Singh-CODEX-ELEVATE.webp",
   },
 ];
 

@@ -43,7 +43,7 @@ export default function Contact() {
       <div className="glass-panel p-6 sm:p-8 md:p-12 rounded-3xl editorial-text-shadow">
         <div className="mb-8">
           <div className="section-eyebrow mb-3">
-            <span>08 // CONNECT</span>
+            <span>09 // CONNECT</span>
           </div>
           <h2 className="section-title mb-3">Get in Touch</h2>
           <p className="section-subtitle">

@@ -9,6 +9,7 @@ const links = [
   { name: "Projects", href: "#projects" },
   { name: "Milestones", href: "#milestones" },
   { name: "Hackathons", href: "#hackathons" },
+  { name: "Certificates", href: "#certificates" },
   { name: "Learning", href: "#learning" },
   { name: "Contact", href: "#contact" },
 ];
@@ -111,8 +112,8 @@ export default function Nav() {
         </a>
 
         {/* Right Desktop Navigation + Far-Right CTA */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6 min-w-0">
-          <div className="flex items-center gap-4 xl:gap-5">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-5 min-w-0">
+          <div className="flex items-center gap-3 xl:gap-4">
             {links.map((link) => {
               const sectionId = link.href.slice(1);
               const isActive = activeSection === sectionId;

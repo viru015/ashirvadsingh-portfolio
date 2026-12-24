@@ -6,6 +6,7 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Milestones from './components/Milestones';
 import Hackathons from './components/Hackathons';
+import Certificates from './components/Certificates';
 import Learning from './components/Learning';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -22,6 +23,7 @@ export default function App() {
         <Projects />
         <Milestones />
         <Hackathons />
+        <Certificates />
         <Learning />
         <Contact />
         <Footer />

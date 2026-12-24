@@ -31,7 +31,7 @@ export default function Learning() {
       <div className="editorial-text-shadow">
         <div className="mb-8">
           <div className="section-eyebrow mb-3">
-            <span>07 // CONTINUOUS GROWTH</span>
+            <span>08 // CONTINUOUS GROWTH</span>
           </div>
           <h2 className="section-title mb-3">Learning &amp; Development</h2>
           <p className="section-subtitle">
