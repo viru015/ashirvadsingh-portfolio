@@ -18,7 +18,7 @@ export const aboutBioDetails = {
   points: [
     "Studying B.Tech in Computer Science & Engineering (2026–2030) at Siksha 'O' Anusandhan (ITER), Bhubaneswar, Odisha, after completing schooling at Chinmaya Vidyalaya, Bokaro Steel City.",
     "Building practical end-to-end applications across full-stack web engineering (React, TypeScript, Java, Spring Boot, PostgreSQL, Supabase), native Android development (Kotlin, Jetpack Compose), and applied AI integrations.",
-    "Learning through independent product builds—Elyqor, DigKey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, HackerRank Orchestrate, IDEATE SENIOR (NIRMAN 6.0), and IEEE Techtonic.",
+    "Learning through independent product builds—Elyqor, DigKey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, IDEATE SENIOR (NIRMAN 6.0), DSA WAR 2026, and IEEE Techtonic.",
   ],
 };
 
@@ -55,7 +55,7 @@ export const aboutCards: AboutCardData[] = [
       "Shipping independent software products and iterating rapidly in hackathon environments to solve practical problems and learn backend systems.",
     highlights: [
       "4 featured projects: Elyqor, DigKey, DocBack, and CivicFix",
-      "Hackathons & competitions including HackOUTR, Adaptics, HackerRank Orchestrate, DSA WAR & IEEE Techtonic",
+      "Hackathons & competitions including HackOUTR, Adaptics, DSA WAR 2026 & IEEE Techtonic",
       "Exploring API security, containerized services, and cloud deployments",
     ],
   },
@@ -93,7 +93,7 @@ export const professionalProfile: ProfileOverviewItem[] = [
   {
     id: "hackathons",
     label: "Hackathon Participation",
-    value: "HackOUTR · Adaptics · HackerRank Orchestrate · IDEATE SENIOR · IEEE Techtonic",
+    value: "HackOUTR · Adaptics · IDEATE SENIOR · DSA WAR 2026 · IEEE Techtonic",
     detail:
       "Rapid prototyping, multilingual civic mapping, AI ideation, and multi-round algorithmic problem solving",
   },
@@ -639,27 +639,6 @@ export const hackathonEvents: HackathonEvent[] = [
     mediaNote: "Verified Certificate of Participation (20–22 December 2026) attached.",
   },
   {
-    id: "hackerrank-orchestrate",
-    name: "HackerRank Orchestrate",
-    role: "Achievement · AI Agent Challenge",
-    organizer: "HackerRank",
-    date: "December 2026",
-    achievement: "Final Rank #2628 / 4,459",
-    associatedProjectId: null,
-    associationLabel: "Rank #2628 / 4,459",
-    shortDescription:
-      "Built and deployed an AI agent in the December 2026 edition of HackerRank's Orchestrate, finishing at rank #2628 out of 4,459 participants.",
-    participatedIn:
-      "Participated in the December 2026 edition of HackerRank's Orchestrate focused on building and deploying an AI agent.",
-    contribution:
-      "Designed, built, and deployed a working AI agent evaluated on HackerRank, earning a verified final rank of #2628 out of 4,459 participants.",
-    technologies: ["AI Agents", "Deployment", "Problem-Solving"],
-    certificateImage: "/certificates/hackerrank-orchestrate.webp",
-    certificateFile: "/certificates/hackerrank-orchestrate.webp",
-    certificateAlt: "HackerRank Orchestrate Certificate of Achievement — Final Rank #2628 / 4,459",
-    mediaNote: "Verified HackerRank Certificate of Achievement attached.",
-  },
-  {
     id: "echo-engineers",
     name: "ECHO ENGINEERS Challenge",
     role: "Participant",
@@ -802,22 +781,6 @@ export interface CertificateItem {
 }
 
 export const certificatesData: CertificateItem[] = [
-  {
-    id: "hackerrank-orchestrate",
-    title: "HackerRank Orchestrate",
-    issuer: "HackerRank",
-    date: "December 2026",
-    recipient: "Ashirvad Singh",
-    type: "Achievement",
-    category: "Competitions",
-    highlight: "Final Rank #2628 / 4,459",
-    description:
-      "Awarded for participating in the December 2026 edition of HackerRank's Orchestrate by building and deploying an AI agent, verified by HackerRank with a final rank of #2628 out of 4,459 participants.",
-    previewImage: "/certificates/hackerrank-orchestrate.webp",
-    fileUrl: "/certificates/hackerrank-orchestrate.webp",
-    fileFormat: "Image",
-    downloadName: "Ashirvad-Singh-HackerRank-Orchestrate.webp",
-  },
   {
     id: "dsa-war-2026",
     title: "DSA WAR 2026",
