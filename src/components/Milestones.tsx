@@ -25,7 +25,6 @@ const FILTER_OPTIONS: Array<{ id: FilterOption; label: string }> = [
   { id: "elyqor", label: "Elyqor" },
   { id: "diskey", label: "Diskey" },
   { id: "docback", label: "DocBack" },
-  { id: "civicfix", label: "CivicFix" },
 ];
 
 export default function Milestones() {

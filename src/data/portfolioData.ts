@@ -18,7 +18,7 @@ export const aboutBioDetails = {
   points: [
     "Studying B.Tech in Computer Science & Engineering (2026–2030) at Siksha 'O' Anusandhan (ITER), Bhubaneswar, Odisha, after completing schooling at Chinmaya Vidyalaya, Bokaro Steel City.",
     "Building practical end-to-end applications across full-stack web engineering (React, TypeScript, Java, Spring Boot, PostgreSQL, Supabase), native Android development (Kotlin, Jetpack Compose), and applied AI integrations.",
-    "Learning through independent product builds—VIRU Agent (AgentOS), Interview Copilot, Elyqor, Diskey, DocBack, and CivicFix—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, IDEATE SENIOR (NIRMAN 6.0), DSA WAR 2026, and IEEE Techtonic.",
+    "Learning through independent product builds—VIRU Agent (AgentOS), Interview Copilot, Elyqor, Diskey, and DocBack—while strengthening Java fundamentals, Data Structures and Algorithms, and participating in hackathons and events such as HackOUTR (HACKFEST 2026), Adaptics Open Innovation Hackathon, IDEATE SENIOR (NIRMAN 6.0), DSA WAR 2026, and IEEE Techtonic.",
   ],
 };
 
@@ -54,7 +54,7 @@ export const aboutCards: AboutCardData[] = [
     summary:
       "Shipping independent software products and iterating rapidly in hackathon environments to solve practical problems and learn backend systems.",
     highlights: [
-      "6 featured builds: VIRU Agent (AgentOS), Interview Copilot, Elyqor, Diskey, DocBack, and CivicFix",
+      "5 featured builds: VIRU Agent (AgentOS), Interview Copilot, Elyqor, Diskey, and DocBack",
       "Hackathons & competitions including HackOUTR, Adaptics, DSA WAR 2026 & IEEE Techtonic",
       "Exploring API security, containerized services, and cloud deployments",
     ],
@@ -86,9 +86,9 @@ export const professionalProfile: ProfileOverviewItem[] = [
   {
     id: "projects",
     label: "Selected Projects",
-    value: "VIRU Agent · Interview Copilot · Elyqor · Diskey · DocBack · CivicFix",
+    value: "VIRU Agent · Interview Copilot · Elyqor · Diskey · DocBack",
     detail:
-      "Six independent and team builds spanning AI voice interviews, agent infrastructure, Windows desktop copilots, Android wellbeing, document vaults, and civic tech",
+      "Five independent builds spanning AI agent infrastructure, Windows desktop copilots, AI voice interviews, Android wellbeing, and document vaults",
   },
   {
     id: "hackathons",
@@ -149,7 +149,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Building interactive, component-driven web user interfaces and multi-view application flows.",
     usage:
       "Used for interview rooms, dashboards, document vaults, and civic reporting interfaces with responsive state management.",
-    projects: ["Elyqor", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "DocBack"],
   },
   TypeScript: {
     name: "TypeScript",
@@ -158,7 +158,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Static typing across frontend components, API response contracts, and application state.",
     usage:
       "Used across full-stack React applications and this portfolio to catch integration issues early and keep components maintainable.",
-    projects: ["Elyqor", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "DocBack"],
   },
   HTML: {
     name: "HTML",
@@ -167,7 +167,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Semantic document structure, accessible landmarks, forms, and media containers.",
     usage:
       "Forms the accessible structural foundation across all web interfaces, dialogs, and responsive page layouts.",
-    projects: ["Elyqor", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "DocBack"],
   },
   CSS: {
     name: "CSS",
@@ -176,7 +176,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Responsive styling, visual hierarchy, glassmorphism surfaces, and UI transitions.",
     usage:
       "Used with Tailwind CSS and custom stylesheets to craft responsive layouts, accessible focus states, and smooth interactions.",
-    projects: ["Elyqor", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "DocBack"],
   },
   "Spring Boot": {
     name: "Spring Boot",
@@ -195,7 +195,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Managed PostgreSQL backend, authentication, and storage for rapid full-stack apps.",
     usage:
       "Used to persist and query civic complaint records, media evidence, and status updates.",
-    projects: ["CivicFix"],
+    projects: ["Elyqor"],
   },
   PostgreSQL: {
     name: "PostgreSQL",
@@ -239,7 +239,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     stage: "Used in Projects",
     purpose: "Version control, branching, and safe iteration across individual and team projects.",
     usage: "Used across all codebases for managing feature changes, history, and collaboration.",
-    projects: ["Elyqor", "Diskey", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "Diskey", "DocBack"],
   },
   GitHub: {
     name: "GitHub",
@@ -247,8 +247,8 @@ export const skillDetails: Record<string, SkillDetail> = {
     stage: "Used in Projects",
     purpose: "Source hosting, repository documentation, showcase pages, and team collaboration.",
     usage:
-      "Hosts all featured repositories (including collaborative hackathon work on CivicFix) and project documentation.",
-    projects: ["Elyqor", "Diskey", "DocBack", "CivicFix"],
+      "Hosts all featured repositories and project documentation.",
+    projects: ["Elyqor", "Diskey", "DocBack"],
   },
   OpenStreetMap: {
     name: "OpenStreetMap",
@@ -257,7 +257,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     purpose: "Open geospatial mapping for visualizing reported coordinates and nearby locations.",
     usage:
       "Integrated alongside GPS capture to map civic complaint locations accurately on an interactive view.",
-    projects: ["CivicFix"],
+    projects: ["Elyqor"],
   },
 };
 
@@ -469,12 +469,12 @@ export const projectsData: ProjectItem[] = [
     span: "half",
     highlight: "Desktop · Tauri 2",
     image: "/projects/interview-copilot.png",
-    imageAlt: "Interview Copilot desktop app monochrome sign-in screen",
+    imageAlt: "Interview Copilot 2.1 desktop dashboard showing session timeline and system readiness",
     screenshots: [
       {
         src: "/projects/interview-copilot.png",
-        alt: "Interview Copilot desktop sign-in screen",
-        caption: "Interview Copilot desktop authentication screen backed by Cloudflare Workers + D1 and Windows DPAPI.",
+        alt: "Interview Copilot 2.1 desktop dashboard",
+        caption: "Interview Copilot 2.1 dashboard with local SQLite session history, Gemini API status, Whisper readiness, and audio capture controls.",
       },
     ],
   },
@@ -621,6 +621,7 @@ export const projectsData: ProjectItem[] = [
     ],
     tech: ["Kotlin", "Jetpack Compose", "Android"],
     github: "https://github.com/viru015/Diskey-Showcase",
+    span: "half",
     image: "/projects/diskey.png",
     imageAlt: "Diskey Android Highlights dashboard and Focus Controls screenshots",
     screenshots: [
@@ -668,6 +669,7 @@ export const projectsData: ProjectItem[] = [
     ],
     tech: ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Hibernate/JPA"],
     github: "https://github.com/viru015/DocBack",
+    span: "half",
     image: "/projects/docback.png",
     imageAlt: "DocBack student document vault web application preview",
     screenshots: [
@@ -675,60 +677,6 @@ export const projectsData: ProjectItem[] = [
         src: "/projects/docback.png",
         alt: "DocBack student document vault interface",
         caption: "DocBack student document vault overview with categories and deadline alerts.",
-      },
-    ],
-  },
-  {
-    id: "civicfix",
-    name: "CivicFix",
-    category: "Civic Technology",
-    subcategory: "Full-Stack Web Application",
-    description:
-      "A civic complaint-management platform designed to make reporting and tracking local civic issues easier. Developed for the HackOUTR hackathon.",
-    problem:
-      "Reporting local civic issues like damaged roads, waste, or water problems can be slow, language-barriered, and difficult to track from submission to repair.",
-    purpose:
-      "To give citizens an accessible multilingual reporting flow with location/photo evidence and transparent resolution tracking.",
-    whyBuilt:
-      "Developed during the HackOUTR hackathon to connect citizen reporting, AI-assisted classification, mapping, and administrative triage.",
-    architecture: {
-      frontend:
-        "React and TypeScript interface featuring multilingual citizen submission forms, voice input (Odia, Hindi, English), GPS capture, OpenStreetMap views, and admin triage.",
-      backend:
-        "Supabase integration and backend APIs managing issue lifecycle tracking, community confirmations, and resolution verification.",
-      database:
-        "Supabase / PostgreSQL storing structured reports, geolocation coordinates, and uploaded photo evidence.",
-      ai:
-        "AI-assisted complaint classification helping categorize submitted civic issues during triage.",
-    },
-    features: [
-      {
-        title: "Multilingual citizen & voice submissions",
-        detail: "Supports reporting via text or voice input in Odia, Hindi, and English.",
-      },
-      {
-        title: "GPS capture, photos & OpenStreetMap",
-        detail: "Attaches photo evidence and exact GPS coordinates visualized on OpenStreetMap.",
-      },
-      {
-        title: "Tracking, confirmation & admin dashboard",
-        detail: "Citizens track progress and verify resolutions while administrators triage incoming complaints.",
-      },
-    ],
-    tech: ["React", "TypeScript", "Supabase", "OpenStreetMap", "AI integration"],
-    github: "https://github.com/adarsh0044321/CivicFix",
-    image: "/projects/civicfix.png",
-    imageAlt: "CivicFix citizen resident dashboard preview",
-    screenshots: [
-      {
-        src: "/projects/civicfix.png",
-        alt: "CivicFix citizen dashboard",
-        caption: "Citizen resident dashboard tracking submitted local civic issues.",
-      },
-      {
-        src: "/projects/civicfix-admin.png",
-        alt: "CivicFix municipal command and triage dashboard",
-        caption: "Administrative command dashboard for triaging and monitoring reports.",
       },
     ],
   },
@@ -771,15 +719,15 @@ export const hackathonEvents: HackathonEvent[] = [
     date: "2026",
     location: "OUTR, Bhubaneswar",
     team: "GIT PUSH PRAY",
-    associatedProjectId: "civicfix",
-    associationLabel: "Project: CivicFix",
+    associatedProjectId: null,
+    associationLabel: null,
     shortDescription:
-      "Competed with Team GIT PUSH PRAY building CivicFix — a civic complaint-management platform with multilingual voice input (Odia, Hindi, English), photo evidence, GPS location, OpenStreetMap integration, and AI-assisted classification.",
+      "Competed with Team GIT PUSH PRAY in the Software Hackathon during HACKFEST 2026 at OUTR, Bhubaneswar, building a full-stack software solution under hackathon time constraints.",
     participatedIn:
       "Participated in the Software Hackathon during HACKFEST 2026 organized by the Technical Society (TechSoc) at Odisha University of Technology and Research (OUTR), Bhubaneswar, as part of Team GIT PUSH PRAY.",
     contribution:
-      "Contributed to building the CivicFix platform covering multilingual submissions, voice input (Odia, Hindi, English), photo evidence, GPS location capture, OpenStreetMap mapping, and AI-assisted classification.",
-    technologies: ["React", "TypeScript", "Supabase", "OpenStreetMap", "AI integration"],
+      "Collaborated with teammates on rapid prototyping, architecture design, frontend/backend integration, and live demo presentation.",
+    technologies: ["React", "TypeScript", "Full-Stack", "AI integration"],
     certificateImage: "/certificates/hackfest-2026-hackoutr.webp",
     certificateFile: "/certificates/hackfest-2026-hackoutr.webp",
     certificateAlt: "HACKFEST 2026 Software Hackathon Certificate of Participation — Ashirvad Kumar Singh, Team GIT PUSH PRAY",
@@ -787,7 +735,7 @@ export const hackathonEvents: HackathonEvent[] = [
       {
         src: "/hackathons/hackoutr-1.webp",
         alt: "Team GIT PUSH PRAY working at HACKFEST 2026 HackOUTR",
-        caption: "Collaborating with Team GIT PUSH PRAY on CivicFix at HACKFEST 2026.",
+        caption: "Collaborating with Team GIT PUSH PRAY at HACKFEST 2026.",
       },
       {
         src: "/hackathons/hackoutr-2.webp",
@@ -796,8 +744,8 @@ export const hackathonEvents: HackathonEvent[] = [
       },
       {
         src: "/hackathons/hackoutr-3.webp",
-        alt: "Team reviewing CivicFix demo during HackOUTR",
-        caption: "Reviewing and testing the CivicFix prototype together at OUTR.",
+        alt: "Team reviewing prototype during HackOUTR",
+        caption: "Reviewing and testing our prototype together at OUTR.",
       },
     ],
     mediaNote: "Certificate of Participation and event photographs from HACKFEST 2026 (OUTR) are attached.",
@@ -991,7 +939,7 @@ export const certificatesData: CertificateItem[] = [
     category: "Hackathons",
     highlight: "Team: GIT PUSH PRAY",
     description:
-      "Certificate of Participation for competing in the Software Hackathon during HACKFEST 2026 (HackOUTR) organized by the Technical Society at Odisha University of Technology and Research, Bhubaneswar, building CivicFix.",
+      "Certificate of Participation for competing in the Software Hackathon during HACKFEST 2026 (HackOUTR) organized by the Technical Society at Odisha University of Technology and Research, Bhubaneswar.",
     previewImage: "/certificates/hackfest-2026-hackoutr.webp",
     fileUrl: "/certificates/hackfest-2026-hackoutr.webp",
     fileFormat: "Image",
@@ -1125,7 +1073,7 @@ export const learningTopics: LearningTopic[] = [
     relevance:
       "Enables taking product ideas from schema and backend logic all the way to a responsive deployed user experience.",
     technologies: ["React", "TypeScript", "Spring Boot", "PostgreSQL", "Supabase"],
-    projects: ["Elyqor", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "DocBack"],
     currentFocus: "Expanding Spring Boot API design and production deployment patterns.",
   },
   {
@@ -1149,7 +1097,7 @@ export const learningTopics: LearningTopic[] = [
     relevance:
       "Helps build interactive software where AI supports realistic practice or faster triage rather than novelty alone.",
     technologies: ["Gemini Live API", "NVIDIA AI", "Python", "FastAPI"],
-    projects: ["Elyqor", "CivicFix"],
+    projects: ["Elyqor", "Interview Copilot"],
     currentFocus: "Combining reliable server-side orchestration with responsive UI feedback.",
   },
   {
@@ -1161,12 +1109,12 @@ export const learningTopics: LearningTopic[] = [
     relevance:
       "Turns prototypes into maintainable applications that stay readable and dependable as features grow.",
     technologies: ["Git", "GitHub", "TypeScript"],
-    projects: ["Elyqor", "Diskey", "DocBack", "CivicFix"],
+    projects: ["Elyqor", "Diskey", "DocBack"],
     currentFocus: "Ongoing habit across every portfolio and hackathon build.",
   },
 ];
 
-export type MilestoneProjectId = "elyqor" | "diskey" | "docback" | "civicfix";
+export type MilestoneProjectId = "elyqor" | "diskey" | "docback";
 
 export interface MilestoneItem {
   id: string;
@@ -1335,48 +1283,6 @@ export const projectMilestones: MilestoneItem[] = [
       "Everyday utility apps feel trustworthy when navigation, search, and recovery flows remain calm and predictable.",
     links: {
       github: "https://github.com/viru015/DocBack",
-    },
-  },
-  {
-    id: "civicfix-architecture",
-    projectId: "civicfix",
-    projectName: "CivicFix",
-    stage: "Problem Discovery & Architecture",
-    title: "Multi-Role Civic Grievance Platform at HackOUTR",
-    summary:
-      "Designed the UI/UX and system architecture connecting citizen issue reporting, GPS/OpenStreetMap routing, AI-assisted classification, and admin triage.",
-    whatWasBuilt:
-      "End-to-end complaint lifecycle architecture spanning citizen reporting, spatial GPS mapping with OpenStreetMap, AI-assisted classification, and an administrative dashboard.",
-    challenge:
-      "Traditional civic reporting workflows lack transparent tracking and create friction for citizens trying to describe local infrastructure defects.",
-    approach:
-      "Mapped a structured role-separated workflow covering citizen submissions, map-backed location capture, community confirmation, and resolution verification.",
-    technologies: ["React", "TypeScript", "Supabase", "OpenStreetMap"],
-    learned:
-      "Hackathon builds benefit enormously from locking down clear actor workflows (citizen vs administrator) before coding screens.",
-    links: {
-      github: "https://github.com/adarsh0044321/CivicFix",
-    },
-  },
-  {
-    id: "civicfix-multilingual",
-    projectId: "civicfix",
-    projectName: "CivicFix",
-    stage: "AI Integration & Frontend",
-    title: "Multilingual Voice Input & Verification Workflows",
-    summary:
-      "Integrated voice input in Odia, Hindi, and English alongside photo evidence, complaint tracking, and community resolution verification.",
-    whatWasBuilt:
-      "Accessible citizen reporting supporting Odia, Hindi, and English voice input, photo evidence upload, AI-assisted classification, and post-repair confirmation.",
-    challenge:
-      "Typed-only forms exclude citizens more comfortable speaking regional languages when reporting urgent local issues.",
-    approach:
-      "Added multilingual voice input paired with GPS coordinates and photo evidence so reports remain fast to submit and verifiable on completion.",
-    technologies: ["React", "TypeScript", "AI integration", "OpenStreetMap", "Supabase"],
-    learned:
-      "Combining voice input, geolocation, and visual proof makes civic tools dramatically more practical in regional contexts.",
-    links: {
-      github: "https://github.com/adarsh0044321/CivicFix",
     },
   },
 ];
